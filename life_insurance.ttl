@@ -1,0 +1,3428 @@
+@prefix hub: <https://context-hub.local/vg/terms#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix vg: <https://context-hub.local/vg/life_insurance#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+vg:agency.agency_address a owl:DatatypeProperty ;
+    rdfs:label "agency_address" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Agency> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_agency__address> ;
+    hub:name "agency_address" .
+
+vg:agency.agency_agency_name a owl:DatatypeProperty ;
+    rdfs:label "agency_agency_name" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Agency> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_agency__agency_name> ;
+    hub:name "agency_agency_name" .
+
+vg:agency.agency_agency_type a owl:DatatypeProperty ;
+    rdfs:label "agency_agency_type" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Agency> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_agency__agency_type> ;
+    hub:name "agency_agency_type" .
+
+vg:agency.agency_appointing_carrier a owl:DatatypeProperty ;
+    rdfs:label "agency_appointing_carrier" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Agency> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_agency__appointing_carrier_id> ;
+    hub:name "agency_appointing_carrier" .
+
+vg:agency.agency_managing_producer a owl:DatatypeProperty ;
+    rdfs:label "agency_managing_producer" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Agency> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_agency__managing_producer_id> ;
+    hub:name "agency_managing_producer" .
+
+vg:agency.agency_organization_party_id a owl:DatatypeProperty ;
+    rdfs:label "agency_organization_party_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Agency> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_agency__party_id> ;
+    hub:name "agency_organization_party_id" .
+
+vg:agency.agency_status a owl:DatatypeProperty ;
+    rdfs:label "agency_status" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Agency> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_agency__status> ;
+    hub:name "agency_status" .
+
+vg:agency.agency_tax_id a owl:DatatypeProperty ;
+    rdfs:label "agency_tax_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Agency> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_agency__tax_id> ;
+    hub:name "agency_tax_id" .
+
+vg:agency.referenced_by_producer_agent_via_agency_id owl:inverseOf vg:producer_agent.works_for_agency .
+
+vg:application.application_applicant a owl:DatatypeProperty ;
+    rdfs:label "application_applicant" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Application> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_application__applicant_party_id> ;
+    hub:name "application_applicant" .
+
+vg:application.application_application_date a owl:DatatypeProperty ;
+    rdfs:label "application_application_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Application> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_application__application_date> ;
+    hub:name "application_application_date" .
+
+vg:application.application_application_status a owl:DatatypeProperty ;
+    rdfs:label "application_application_status" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Application> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_application__application_status> ;
+    hub:name "application_application_status" .
+
+vg:application.application_channel a owl:DatatypeProperty ;
+    rdfs:label "application_channel" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Application> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_application__channel_code> ;
+    hub:name "application_channel" .
+
+vg:application.application_product a owl:DatatypeProperty ;
+    rdfs:label "application_product" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Application> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_application__product_id> ;
+    hub:name "application_product" .
+
+vg:application.application_proposed_face_amount a owl:DatatypeProperty ;
+    rdfs:label "application_proposed_face_amount" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Application> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_application__proposed_face_amount> ;
+    hub:name "application_proposed_face_amount" .
+
+vg:application.application_state a owl:DatatypeProperty ;
+    rdfs:label "application_state" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Application> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_application__state_code> ;
+    hub:name "application_state" .
+
+vg:application.referenced_by_life_policy_contract_via_originating_applicati owl:inverseOf vg:life_policy_contract.originates_from_application .
+
+vg:application.referenced_by_underwriting_case_via_application owl:inverseOf vg:underwriting_case.assesses_application .
+
+vg:beneficiary.beneficiary_allocation_percentage a owl:DatatypeProperty ;
+    rdfs:label "beneficiary_allocation_percentage" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Beneficiary> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_beneficiary__allocation_pct> ;
+    hub:name "beneficiary_allocation_percentage" .
+
+vg:beneficiary.beneficiary_beneficiary_type_primary_or_contingent a owl:DatatypeProperty ;
+    rdfs:label "beneficiary_beneficiary_type_primary_or_contingent" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Beneficiary> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_beneficiary__beneficiary_type> ;
+    hub:name "beneficiary_beneficiary_type_primary_or_contingent" .
+
+vg:beneficiary.beneficiary_effective_date a owl:DatatypeProperty ;
+    rdfs:label "beneficiary_effective_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Beneficiary> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_beneficiary__effective_date> ;
+    hub:name "beneficiary_effective_date" .
+
+vg:beneficiary.beneficiary_person_or_entity a owl:DatatypeProperty ;
+    rdfs:label "beneficiary_person_or_entity" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Beneficiary> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_beneficiary__party_id> ;
+    hub:name "beneficiary_person_or_entity" .
+
+vg:beneficiary.beneficiary_policy_number a owl:DatatypeProperty ;
+    rdfs:label "beneficiary_policy_number" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Beneficiary> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_beneficiary__policy_number> ;
+    hub:name "beneficiary_policy_number" .
+
+vg:beneficiary.beneficiary_relationship_to_insured a owl:DatatypeProperty ;
+    rdfs:label "beneficiary_relationship_to_insured" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Beneficiary> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_beneficiary__relationship_to_insured_code> ;
+    hub:name "beneficiary_relationship_to_insured" .
+
+vg:benefit.benefit_benefit_limit a owl:DatatypeProperty ;
+    rdfs:label "benefit_benefit_limit" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Benefit> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_benefit__benefit_limit> ;
+    hub:name "benefit_benefit_limit" .
+
+vg:benefit.benefit_benefit_type a owl:DatatypeProperty ;
+    rdfs:label "benefit_benefit_type" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Benefit> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_benefit__benefit_type> ;
+    hub:name "benefit_benefit_type" .
+
+vg:benefit.benefit_claim_id a owl:DatatypeProperty ;
+    rdfs:label "benefit_claim_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Benefit> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_benefit__claim_id> ;
+    hub:name "benefit_claim_id" .
+
+vg:benefit.benefit_coverage_id a owl:DatatypeProperty ;
+    rdfs:label "benefit_coverage_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Benefit> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_benefit__coverage_id> ;
+    hub:name "benefit_coverage_id" .
+
+vg:benefit.benefit_currency a owl:DatatypeProperty ;
+    rdfs:label "benefit_currency" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Benefit> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_benefit__currency_code> ;
+    hub:name "benefit_currency" .
+
+vg:benefit.benefit_eligibility a owl:DatatypeProperty ;
+    rdfs:label "benefit_eligibility" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Benefit> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_benefit__eligibility> ;
+    hub:name "benefit_eligibility" .
+
+vg:benefit.benefit_gross_benefit_amount a owl:DatatypeProperty ;
+    rdfs:label "benefit_gross_benefit_amount" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Benefit> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_benefit__gross_benefit_amount> ;
+    hub:name "benefit_gross_benefit_amount" .
+
+vg:benefit.benefit_tax_treatment a owl:DatatypeProperty ;
+    rdfs:label "benefit_tax_treatment" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Benefit> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_benefit__tax_treatment> ;
+    hub:name "benefit_tax_treatment" .
+
+vg:benefit.referenced_by_benefit_payment_via_benefit_id owl:inverseOf vg:benefit_payment.disburses_benefit .
+
+vg:benefit_payment.benefit_payment_benefit_id a owl:DatatypeProperty ;
+    rdfs:label "benefit_payment_benefit_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#BenefitPayment> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_benefit_payment__benefit_id> ;
+    hub:name "benefit_payment_benefit_id" .
+
+vg:benefit_payment.benefit_payment_currency a owl:DatatypeProperty ;
+    rdfs:label "benefit_payment_currency" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#BenefitPayment> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_benefit_payment__currency_code> ;
+    hub:name "benefit_payment_currency" .
+
+vg:benefit_payment.benefit_payment_gross_amount a owl:DatatypeProperty ;
+    rdfs:label "benefit_payment_gross_amount" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#BenefitPayment> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_benefit_payment__gross_amount> ;
+    hub:name "benefit_payment_gross_amount" .
+
+vg:benefit_payment.benefit_payment_net_amount a owl:DatatypeProperty ;
+    rdfs:label "benefit_payment_net_amount" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#BenefitPayment> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_benefit_payment__net_amount> ;
+    hub:name "benefit_payment_net_amount" .
+
+vg:benefit_payment.benefit_payment_payee_claimant_role_when_applicable a owl:DatatypeProperty ;
+    rdfs:label "benefit_payment_payee_claimant_role_when_applicable" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#BenefitPayment> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_benefit_payment__payee_claimant_id> ;
+    hub:name "benefit_payment_payee_claimant_role_when_applicable" .
+
+vg:benefit_payment.benefit_payment_payee_id a owl:DatatypeProperty ;
+    rdfs:label "benefit_payment_payee_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#BenefitPayment> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_benefit_payment__payee_party_id> ;
+    hub:name "benefit_payment_payee_id" .
+
+vg:benefit_payment.benefit_payment_payment_date a owl:DatatypeProperty ;
+    rdfs:label "benefit_payment_payment_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#BenefitPayment> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_benefit_payment__payment_date> ;
+    hub:name "benefit_payment_payment_date" .
+
+vg:benefit_payment.benefit_payment_payment_method a owl:DatatypeProperty ;
+    rdfs:label "benefit_payment_payment_method" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#BenefitPayment> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_benefit_payment__payment_method_code> ;
+    hub:name "benefit_payment_payment_method" .
+
+vg:benefit_payment.benefit_payment_status a owl:DatatypeProperty ;
+    rdfs:label "benefit_payment_status" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#BenefitPayment> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_benefit_payment__status> ;
+    hub:name "benefit_payment_status" .
+
+vg:benefit_payment.benefit_payment_tax_withholding a owl:DatatypeProperty ;
+    rdfs:label "benefit_payment_tax_withholding" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#BenefitPayment> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_benefit_payment__tax_withholding> ;
+    hub:name "benefit_payment_tax_withholding" .
+
+vg:carrier.carrier_company_code a owl:DatatypeProperty ;
+    rdfs:label "carrier_company_code" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Carrier> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_carrier__company_code> ;
+    hub:name "carrier_company_code" .
+
+vg:carrier.carrier_domicile a owl:DatatypeProperty ;
+    rdfs:label "carrier_domicile" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Carrier> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_carrier__domicile> ;
+    hub:name "carrier_domicile" .
+
+vg:carrier.carrier_financial_rating a owl:DatatypeProperty ;
+    rdfs:label "carrier_financial_rating" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Carrier> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_carrier__financial_rating> ;
+    hub:name "carrier_financial_rating" .
+
+vg:carrier.carrier_legal_name a owl:DatatypeProperty ;
+    rdfs:label "carrier_legal_name" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Carrier> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_carrier__legal_name> ;
+    hub:name "carrier_legal_name" .
+
+vg:carrier.carrier_naic_code a owl:DatatypeProperty ;
+    rdfs:label "carrier_naic_code" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Carrier> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_carrier__naic_code> ;
+    hub:name "carrier_naic_code" .
+
+vg:carrier.carrier_organization_party_id a owl:DatatypeProperty ;
+    rdfs:label "carrier_organization_party_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Carrier> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_carrier__party_id> ;
+    hub:name "carrier_organization_party_id" .
+
+vg:carrier.carrier_status a owl:DatatypeProperty ;
+    rdfs:label "carrier_status" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Carrier> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_carrier__status> ;
+    hub:name "carrier_status" .
+
+vg:carrier.referenced_by_agency_via_appointing_carrier owl:inverseOf vg:agency.is_appointed_by_carrier .
+
+vg:carrier.referenced_by_life_policy_contract_via_issuing_carrier owl:inverseOf vg:life_policy_contract.is_issued_by_carrier .
+
+vg:cash_value.cash_value_account_value a owl:DatatypeProperty ;
+    rdfs:label "cash_value_account_value" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#CashValue> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_cash_value__account_value> ;
+    hub:name "cash_value_account_value" .
+
+vg:cash_value.cash_value_cash_value a owl:DatatypeProperty ;
+    rdfs:label "cash_value_cash_value" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#CashValue> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_cash_value__cash_value> ;
+    hub:name "cash_value_cash_value" .
+
+vg:cash_value.cash_value_currency a owl:DatatypeProperty ;
+    rdfs:label "cash_value_currency" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#CashValue> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_cash_value__currency_code> ;
+    hub:name "cash_value_currency" .
+
+vg:cash_value.cash_value_guaranteed_value a owl:DatatypeProperty ;
+    rdfs:label "cash_value_guaranteed_value" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#CashValue> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_cash_value__guaranteed_value> ;
+    hub:name "cash_value_guaranteed_value" .
+
+vg:cash_value.cash_value_non_guaranteed_value a owl:DatatypeProperty ;
+    rdfs:label "cash_value_non_guaranteed_value" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#CashValue> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_cash_value__non_guaranteed_value> ;
+    hub:name "cash_value_non_guaranteed_value" .
+
+vg:cash_value.cash_value_policy_number a owl:DatatypeProperty ;
+    rdfs:label "cash_value_policy_number" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#CashValue> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_cash_value__policy_number> ;
+    hub:name "cash_value_policy_number" .
+
+vg:cash_value.cash_value_surrender_value a owl:DatatypeProperty ;
+    rdfs:label "cash_value_surrender_value" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#CashValue> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_cash_value__surrender_value> ;
+    hub:name "cash_value_surrender_value" .
+
+vg:cash_value.cash_value_valuation_date a owl:DatatypeProperty ;
+    rdfs:label "cash_value_valuation_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#CashValue> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_cash_value__valuation_date> ;
+    hub:name "cash_value_valuation_date" .
+
+vg:channel.channel_channel_name a owl:DatatypeProperty ;
+    rdfs:label "channel_channel_name" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Channel> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_channel__channel_name> ;
+    hub:name "channel_channel_name" .
+
+vg:channel.channel_description a owl:DatatypeProperty ;
+    rdfs:label "channel_description" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Channel> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_channel__description> ;
+    hub:name "channel_description" .
+
+vg:channel.referenced_by_application_via_channel owl:inverseOf vg:application.is_submitted_through_channel .
+
+vg:channel.referenced_by_receipt_via_channel owl:inverseOf vg:receipt.is_issued_through_channel .
+
+vg:claim.claim_claim_status a owl:DatatypeProperty ;
+    rdfs:label "claim_claim_status" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Claim> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_claim__claim_status> ;
+    hub:name "claim_claim_status" .
+
+vg:claim.claim_claim_type a owl:DatatypeProperty ;
+    rdfs:label "claim_claim_type" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Claim> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_claim__claim_type> ;
+    hub:name "claim_claim_type" .
+
+vg:claim.claim_decision_date a owl:DatatypeProperty ;
+    rdfs:label "claim_decision_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Claim> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_claim__decision_date> ;
+    hub:name "claim_decision_date" .
+
+vg:claim.claim_designated_primary_claimant_when_known a owl:DatatypeProperty ;
+    rdfs:label "claim_designated_primary_claimant_when_known" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Claim> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_claim__primary_claimant_id> ;
+    hub:name "claim_designated_primary_claimant_when_known" .
+
+vg:claim.claim_examiner_id a owl:DatatypeProperty ;
+    rdfs:label "claim_examiner_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Claim> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_claim__examiner_id> ;
+    hub:name "claim_examiner_id" .
+
+vg:claim.claim_insured_event_id a owl:DatatypeProperty ;
+    rdfs:label "claim_insured_event_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Claim> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_claim__event_id> ;
+    hub:name "claim_insured_event_id" .
+
+vg:claim.claim_loss_or_event_date_reported_on_claim a owl:DatatypeProperty ;
+    rdfs:label "claim_loss_or_event_date_reported_on_claim" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Claim> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_claim__loss_event_date> ;
+    hub:name "claim_loss_or_event_date_reported_on_claim" .
+
+vg:claim.claim_notice_date a owl:DatatypeProperty ;
+    rdfs:label "claim_notice_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Claim> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_claim__notice_date> ;
+    hub:name "claim_notice_date" .
+
+vg:claim.claim_policy_number a owl:DatatypeProperty ;
+    rdfs:label "claim_policy_number" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Claim> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_claim__policy_number> ;
+    hub:name "claim_policy_number" .
+
+vg:claim.referenced_by_benefit_via_claim_id owl:inverseOf vg:benefit.arises_from_claim .
+
+vg:claim.referenced_by_claimant_via_claim_id owl:inverseOf vg:claimant.files_claim .
+
+vg:claimant.claimant_claim_id a owl:DatatypeProperty ;
+    rdfs:label "claimant_claim_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Claimant> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_claimant__claim_id> ;
+    hub:name "claimant_claim_id" .
+
+vg:claimant.claimant_claimant_type a owl:DatatypeProperty ;
+    rdfs:label "claimant_claimant_type" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Claimant> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_claimant__claimant_type> ;
+    hub:name "claimant_claimant_type" .
+
+vg:claimant.claimant_contact_information a owl:DatatypeProperty ;
+    rdfs:label "claimant_contact_information" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Claimant> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_claimant__contact_information> ;
+    hub:name "claimant_contact_information" .
+
+vg:claimant.claimant_party_id a owl:DatatypeProperty ;
+    rdfs:label "claimant_party_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Claimant> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_claimant__party_id> ;
+    hub:name "claimant_party_id" .
+
+vg:claimant.claimant_relationship_to_insured a owl:DatatypeProperty ;
+    rdfs:label "claimant_relationship_to_insured" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Claimant> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_claimant__relationship_code> ;
+    hub:name "claimant_relationship_to_insured" .
+
+vg:claimant.referenced_by_benefit_payment_via_payee_claimant_role_when_a owl:inverseOf vg:benefit_payment.is_paid_to_claimant .
+
+vg:claimant.referenced_by_claim_via_designated_primary_claimant_when_kno owl:inverseOf vg:claim.identifies_primary_claimant .
+
+vg:coverage.coverage_coverage_status a owl:DatatypeProperty ;
+    rdfs:label "coverage_coverage_status" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Coverage> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_coverage__coverage_status> ;
+    hub:name "coverage_coverage_status" .
+
+vg:coverage.coverage_coverage_type_base_or_additional a owl:DatatypeProperty ;
+    rdfs:label "coverage_coverage_type_base_or_additional" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Coverage> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_coverage__coverage_type> ;
+    hub:name "coverage_coverage_type_base_or_additional" .
+
+vg:coverage.coverage_effective_date a owl:DatatypeProperty ;
+    rdfs:label "coverage_effective_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Coverage> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_coverage__effective_date> ;
+    hub:name "coverage_effective_date" .
+
+vg:coverage.coverage_expiry_date a owl:DatatypeProperty ;
+    rdfs:label "coverage_expiry_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Coverage> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_coverage__expiry_date> ;
+    hub:name "coverage_expiry_date" .
+
+vg:coverage.coverage_face_or_benefit_amount a owl:DatatypeProperty ;
+    rdfs:label "coverage_face_or_benefit_amount" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Coverage> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_coverage__face_benefit_amount> ;
+    hub:name "coverage_face_or_benefit_amount" .
+
+vg:coverage.coverage_policy_number a owl:DatatypeProperty ;
+    rdfs:label "coverage_policy_number" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Coverage> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_coverage__policy_number> ;
+    hub:name "coverage_policy_number" .
+
+vg:coverage.referenced_by_benefit_via_coverage_id owl:inverseOf vg:benefit.is_provided_by_coverage .
+
+vg:currency.currency_country_or_territory_shown_by_the_source a owl:DatatypeProperty ;
+    rdfs:label "currency_country_or_territory_shown_by_the_source" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Currency> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_currency__country> ;
+    hub:name "currency_country_or_territory_shown_by_the_source" .
+
+vg:currency.currency_currency_name a owl:DatatypeProperty ;
+    rdfs:label "currency_currency_name" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Currency> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_currency__currency_name> ;
+    hub:name "currency_currency_name" .
+
+vg:currency.referenced_by_benefit_payment_via_currency owl:inverseOf vg:benefit_payment.is_denominated_in .
+
+vg:currency.referenced_by_benefit_via_currency owl:inverseOf vg:benefit.is_denominated_in .
+
+vg:currency.referenced_by_cash_value_via_currency owl:inverseOf vg:cash_value.is_denominated_in .
+
+vg:currency.referenced_by_life_policy_contract_via_policy_currency owl:inverseOf vg:life_policy_contract.uses_policy_currency .
+
+vg:currency.referenced_by_life_product_via_currency_of_minimum_face_amou owl:inverseOf vg:life_product.uses_product_currency .
+
+vg:currency.referenced_by_policy_loan_via_currency owl:inverseOf vg:policy_loan.is_denominated_in .
+
+vg:currency.referenced_by_policy_transaction_via_currency owl:inverseOf vg:policy_transaction.is_denominated_in .
+
+vg:currency.referenced_by_premium_payment_via_currency owl:inverseOf vg:premium_payment.is_denominated_in .
+
+vg:currency.referenced_by_premium_via_currency owl:inverseOf vg:premium.is_denominated_in .
+
+vg:currency.referenced_by_receipt_via_currency owl:inverseOf vg:receipt.is_denominated_in .
+
+vg:currency.referenced_by_surrender_via_currency owl:inverseOf vg:surrender.is_denominated_in .
+
+vg:household.household_household_name a owl:DatatypeProperty ;
+    rdfs:label "household_household_name" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Household> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_household__household_name> ;
+    hub:name "household_household_name" .
+
+vg:household.household_household_type a owl:DatatypeProperty ;
+    rdfs:label "household_household_type" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Household> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_household__household_type> ;
+    hub:name "household_household_type" .
+
+vg:household.household_income_band a owl:DatatypeProperty ;
+    rdfs:label "household_income_band" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Household> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_household__income_band> ;
+    hub:name "household_income_band" .
+
+vg:household.household_net_worth_band a owl:DatatypeProperty ;
+    rdfs:label "household_net_worth_band" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Household> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_household__net_worth_band> ;
+    hub:name "household_net_worth_band" .
+
+vg:household.household_primary_address a owl:DatatypeProperty ;
+    rdfs:label "household_primary_address" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Household> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_household__primary_address> ;
+    hub:name "household_primary_address" .
+
+vg:household.referenced_by_person_via_household_id owl:inverseOf vg:person.belongs_to_household .
+
+vg:insured_event.insured_event_event_date a owl:DatatypeProperty ;
+    rdfs:label "insured_event_event_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#InsuredEvent> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_insured_event__event_date> ;
+    hub:name "insured_event_event_date" .
+
+vg:insured_event.insured_event_event_type_death_terminal_illness_etc a owl:DatatypeProperty ;
+    rdfs:label "insured_event_event_type_death_terminal_illness_etc" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#InsuredEvent> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_insured_event__event_type> ;
+    hub:name "insured_event_event_type_death_terminal_illness_etc" .
+
+vg:insured_event.insured_event_insured_life_id a owl:DatatypeProperty ;
+    rdfs:label "insured_event_insured_life_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#InsuredEvent> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_insured_event__insured_id> ;
+    hub:name "insured_event_insured_life_id" .
+
+vg:insured_event.insured_event_location a owl:DatatypeProperty ;
+    rdfs:label "insured_event_location" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#InsuredEvent> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_insured_event__location> ;
+    hub:name "insured_event_location" .
+
+vg:insured_event.insured_event_loss_cause a owl:DatatypeProperty ;
+    rdfs:label "insured_event_loss_cause" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#InsuredEvent> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_insured_event__cause_code> ;
+    hub:name "insured_event_loss_cause" .
+
+vg:insured_event.insured_event_notification_date a owl:DatatypeProperty ;
+    rdfs:label "insured_event_notification_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#InsuredEvent> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_insured_event__notification_date> ;
+    hub:name "insured_event_notification_date" .
+
+vg:insured_event.referenced_by_claim_via_insured_event_id owl:inverseOf vg:claim.arises_from_event .
+
+vg:insured_life.insured_life_health_class a owl:DatatypeProperty ;
+    rdfs:label "insured_life_health_class" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#InsuredLife> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_insured_life__health_class> ;
+    hub:name "insured_life_health_class" .
+
+vg:insured_life.insured_life_insured_person a owl:DatatypeProperty ;
+    rdfs:label "insured_life_insured_person" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#InsuredLife> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_insured_life__person_id> ;
+    hub:name "insured_life_insured_person" .
+
+vg:insured_life.insured_life_issue_age a owl:DatatypeProperty ;
+    rdfs:label "insured_life_issue_age" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#InsuredLife> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_insured_life__issue_age> ;
+    hub:name "insured_life_issue_age" .
+
+vg:insured_life.insured_life_occupation a owl:DatatypeProperty ;
+    rdfs:label "insured_life_occupation" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#InsuredLife> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_insured_life__occupation_code> ;
+    hub:name "insured_life_occupation" .
+
+vg:insured_life.insured_life_policy_role_assignment a owl:DatatypeProperty ;
+    rdfs:label "insured_life_policy_role_assignment" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#InsuredLife> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_insured_life__role_history_id> ;
+    hub:name "insured_life_policy_role_assignment" .
+
+vg:insured_life.insured_life_relationship_to_policy a owl:DatatypeProperty ;
+    rdfs:label "insured_life_relationship_to_policy" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#InsuredLife> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_insured_life__relationship_to_policy> ;
+    hub:name "insured_life_relationship_to_policy" .
+
+vg:insured_life.insured_life_risk_class a owl:DatatypeProperty ;
+    rdfs:label "insured_life_risk_class" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#InsuredLife> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_insured_life__risk_class_id> ;
+    hub:name "insured_life_risk_class" .
+
+vg:insured_life.insured_life_smoker_status a owl:DatatypeProperty ;
+    rdfs:label "insured_life_smoker_status" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#InsuredLife> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_insured_life__smoker_status> ;
+    hub:name "insured_life_smoker_status" .
+
+vg:insured_life.referenced_by_insured_event_via_insured_life_id owl:inverseOf vg:insured_event.affects_insured_life .
+
+vg:insured_life.referenced_by_life_policy_contract_via_primary_insured owl:inverseOf vg:life_policy_contract.has_primary_insured .
+
+vg:insured_life.referenced_by_underwriting_case_via_insured owl:inverseOf vg:underwriting_case.assesses_insured_life .
+
+vg:life_policy_contract.life_policy_contract_base_face_amount a owl:DatatypeProperty ;
+    rdfs:label "life_policy_contract_base_face_amount" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifePolicy> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_life_policy__base_face_amount> ;
+    hub:name "life_policy_contract_base_face_amount" .
+
+vg:life_policy_contract.life_policy_contract_effective_date a owl:DatatypeProperty ;
+    rdfs:label "life_policy_contract_effective_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifePolicy> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_life_policy__effective_date> ;
+    hub:name "life_policy_contract_effective_date" .
+
+vg:life_policy_contract.life_policy_contract_issue_date a owl:DatatypeProperty ;
+    rdfs:label "life_policy_contract_issue_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifePolicy> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_life_policy__issue_date> ;
+    hub:name "life_policy_contract_issue_date" .
+
+vg:life_policy_contract.life_policy_contract_issue_state a owl:DatatypeProperty ;
+    rdfs:label "life_policy_contract_issue_state" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifePolicy> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_life_policy__issue_state_code> ;
+    hub:name "life_policy_contract_issue_state" .
+
+vg:life_policy_contract.life_policy_contract_issuing_carrier a owl:DatatypeProperty ;
+    rdfs:label "life_policy_contract_issuing_carrier" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifePolicy> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_life_policy__carrier_id> ;
+    hub:name "life_policy_contract_issuing_carrier" .
+
+vg:life_policy_contract.life_policy_contract_originating_application a owl:DatatypeProperty ;
+    rdfs:label "life_policy_contract_originating_application" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifePolicy> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_life_policy__application_id> ;
+    hub:name "life_policy_contract_originating_application" .
+
+vg:life_policy_contract.life_policy_contract_policy_currency a owl:DatatypeProperty ;
+    rdfs:label "life_policy_contract_policy_currency" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifePolicy> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_life_policy__currency_code> ;
+    hub:name "life_policy_contract_policy_currency" .
+
+vg:life_policy_contract.life_policy_contract_policy_status a owl:DatatypeProperty ;
+    rdfs:label "life_policy_contract_policy_status" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifePolicy> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_life_policy__policy_status> ;
+    hub:name "life_policy_contract_policy_status" .
+
+vg:life_policy_contract.life_policy_contract_policy_type_individual_or_joint a owl:DatatypeProperty ;
+    rdfs:label "life_policy_contract_policy_type_individual_or_joint" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifePolicy> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_life_policy__policy_type> ;
+    hub:name "life_policy_contract_policy_type_individual_or_joint" .
+
+vg:life_policy_contract.life_policy_contract_primary_insured a owl:DatatypeProperty ;
+    rdfs:label "life_policy_contract_primary_insured" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifePolicy> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_life_policy__primary_insured_id> ;
+    hub:name "life_policy_contract_primary_insured" .
+
+vg:life_policy_contract.life_policy_contract_primary_policy_owner a owl:DatatypeProperty ;
+    rdfs:label "life_policy_contract_primary_policy_owner" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifePolicy> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_life_policy__primary_owner_id> ;
+    hub:name "life_policy_contract_primary_policy_owner" .
+
+vg:life_policy_contract.life_policy_contract_product a owl:DatatypeProperty ;
+    rdfs:label "life_policy_contract_product" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifePolicy> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_life_policy__product_id> ;
+    hub:name "life_policy_contract_product" .
+
+vg:life_policy_contract.life_policy_contract_writing_producer a owl:DatatypeProperty ;
+    rdfs:label "life_policy_contract_writing_producer" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifePolicy> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_life_policy__writing_producer_id> ;
+    hub:name "life_policy_contract_writing_producer" .
+
+vg:life_policy_contract.referenced_by_beneficiary_via_policy_number owl:inverseOf vg:beneficiary.is_designated_under_policy .
+
+vg:life_policy_contract.referenced_by_cash_value_via_policy_number owl:inverseOf vg:cash_value.values_policy .
+
+vg:life_policy_contract.referenced_by_claim_via_policy_number owl:inverseOf vg:claim.is_filed_under_policy .
+
+vg:life_policy_contract.referenced_by_coverage_via_policy_number owl:inverseOf vg:coverage.covers_under_policy .
+
+vg:life_policy_contract.referenced_by_party_role_history_via_policy_number owl:inverseOf vg:party_role_history.records_role_on_policy .
+
+vg:life_policy_contract.referenced_by_policy_loan_via_policy_number owl:inverseOf vg:policy_loan.borrows_against_policy .
+
+vg:life_policy_contract.referenced_by_policy_status_history_via_policy_number owl:inverseOf vg:policy_status_history.records_status_of_policy .
+
+vg:life_policy_contract.referenced_by_policy_transaction_via_policy_number owl:inverseOf vg:policy_transaction.changes_policy .
+
+vg:life_policy_contract.referenced_by_premium_payment_via_policy_number owl:inverseOf vg:premium_payment.is_collected_for_policy .
+
+vg:life_policy_contract.referenced_by_premium_via_policy_number owl:inverseOf vg:premium.is_due_under_policy .
+
+vg:life_policy_contract.referenced_by_rider_via_policy_number owl:inverseOf vg:rider.amends_policy .
+
+vg:life_policy_contract.referenced_by_surrender_via_policy_number owl:inverseOf vg:surrender.surrenders_policy .
+
+vg:life_product.life_product_currency_of_minimum_face_amount a owl:DatatypeProperty ;
+    rdfs:label "life_product_currency_of_minimum_face_amount" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifeProduct> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_life_product__currency_code> ;
+    hub:name "life_product_currency_of_minimum_face_amount" .
+
+vg:life_product.life_product_maximum_issue_age a owl:DatatypeProperty ;
+    rdfs:label "life_product_maximum_issue_age" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifeProduct> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_life_product__maximum_issue_age> ;
+    hub:name "life_product_maximum_issue_age" .
+
+vg:life_product.life_product_minimum_face_amount a owl:DatatypeProperty ;
+    rdfs:label "life_product_minimum_face_amount" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifeProduct> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_life_product__minimum_face_amount> ;
+    hub:name "life_product_minimum_face_amount" .
+
+vg:life_product.life_product_minimum_issue_age a owl:DatatypeProperty ;
+    rdfs:label "life_product_minimum_issue_age" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifeProduct> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_life_product__minimum_issue_age> ;
+    hub:name "life_product_minimum_issue_age" .
+
+vg:life_product.life_product_product_category a owl:DatatypeProperty ;
+    rdfs:label "life_product_product_category" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifeProduct> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_life_product__category_id> ;
+    hub:name "life_product_product_category" .
+
+vg:life_product.life_product_product_line a owl:DatatypeProperty ;
+    rdfs:label "life_product_product_line" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifeProduct> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_life_product__product_line> ;
+    hub:name "life_product_product_line" .
+
+vg:life_product.life_product_product_name a owl:DatatypeProperty ;
+    rdfs:label "life_product_product_name" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifeProduct> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_life_product__product_name> ;
+    hub:name "life_product_product_name" .
+
+vg:life_product.life_product_product_type_term_whole_ul_vul_iul a owl:DatatypeProperty ;
+    rdfs:label "life_product_product_type_term_whole_ul_vul_iul" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifeProduct> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_life_product__product_type> ;
+    hub:name "life_product_product_type_term_whole_ul_vul_iul" .
+
+vg:life_product.referenced_by_application_via_product owl:inverseOf vg:application.requests_product .
+
+vg:life_product.referenced_by_life_policy_contract_via_product owl:inverseOf vg:life_policy_contract.is_based_on_product .
+
+vg:life_product.referenced_by_product_state_availability_via_available_produ owl:inverseOf vg:product_state_availability.identifies_available_product .
+
+vg:loss_cause.loss_cause_category a owl:DatatypeProperty ;
+    rdfs:label "loss_cause_category" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LossCause> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_loss_cause__category> ;
+    hub:name "loss_cause_category" .
+
+vg:loss_cause.loss_cause_cause_description a owl:DatatypeProperty ;
+    rdfs:label "loss_cause_cause_description" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LossCause> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_loss_cause__cause_description> ;
+    hub:name "loss_cause_cause_description" .
+
+vg:loss_cause.referenced_by_insured_event_via_loss_cause owl:inverseOf vg:insured_event.has_loss_cause .
+
+vg:medical_evidence.medical_evidence_aps_indicator a owl:DatatypeProperty ;
+    rdfs:label "medical_evidence_aps_indicator" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#MedicalEvidence> ;
+    rdfs:range xsd:boolean ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_medical_evidence__aps_indicator> ;
+    hub:name "medical_evidence_aps_indicator" .
+
+vg:medical_evidence.medical_evidence_exam_date a owl:DatatypeProperty ;
+    rdfs:label "medical_evidence_exam_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#MedicalEvidence> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_medical_evidence__exam_date> ;
+    hub:name "medical_evidence_exam_date" .
+
+vg:medical_evidence.medical_evidence_exam_type a owl:DatatypeProperty ;
+    rdfs:label "medical_evidence_exam_type" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#MedicalEvidence> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_medical_evidence__exam_type> ;
+    hub:name "medical_evidence_exam_type" .
+
+vg:medical_evidence.medical_evidence_provider_or_laboratory a owl:DatatypeProperty ;
+    rdfs:label "medical_evidence_provider_or_laboratory" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#MedicalEvidence> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_medical_evidence__provider_lab> ;
+    hub:name "medical_evidence_provider_or_laboratory" .
+
+vg:medical_evidence.medical_evidence_received_date a owl:DatatypeProperty ;
+    rdfs:label "medical_evidence_received_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#MedicalEvidence> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_medical_evidence__received_date> ;
+    hub:name "medical_evidence_received_date" .
+
+vg:medical_evidence.medical_evidence_status a owl:DatatypeProperty ;
+    rdfs:label "medical_evidence_status" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#MedicalEvidence> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_medical_evidence__status> ;
+    hub:name "medical_evidence_status" .
+
+vg:medical_evidence.medical_evidence_test_or_result a owl:DatatypeProperty ;
+    rdfs:label "medical_evidence_test_or_result" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#MedicalEvidence> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_medical_evidence__test_result> ;
+    hub:name "medical_evidence_test_or_result" .
+
+vg:medical_evidence.medical_evidence_underwriting_case a owl:DatatypeProperty ;
+    rdfs:label "medical_evidence_underwriting_case" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#MedicalEvidence> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_medical_evidence__uw_case_id> ;
+    hub:name "medical_evidence_underwriting_case" .
+
+vg:occupation.occupation_occupation_description a owl:DatatypeProperty ;
+    rdfs:label "occupation_occupation_description" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Occupation> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_occupation__occupation_description> ;
+    hub:name "occupation_occupation_description" .
+
+vg:occupation.occupation_risk_category a owl:DatatypeProperty ;
+    rdfs:label "occupation_risk_category" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Occupation> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_occupation__risk_category> ;
+    hub:name "occupation_risk_category" .
+
+vg:occupation.referenced_by_insured_life_via_occupation owl:inverseOf vg:insured_life.has_occupation .
+
+vg:organization.organization_legal_name a owl:DatatypeProperty ;
+    rdfs:label "organization_legal_name" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Organization> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_organization__legal_name> ;
+    hub:name "organization_legal_name" .
+
+vg:organization.referenced_by_agency_via_organization_party_id owl:inverseOf vg:agency.has_agency_organization .
+
+vg:organization.referenced_by_carrier_via_organization_party_id owl:inverseOf vg:carrier.has_carrier_organization .
+
+vg:party.party_party_kind_person_or_organization a owl:DatatypeProperty ;
+    rdfs:label "party_party_kind_person_or_organization" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Party> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_party__party_kind> ;
+    hub:name "party_party_kind_person_or_organization" .
+
+vg:party.referenced_by_application_via_applicant owl:inverseOf vg:application.is_submitted_by_applicant .
+
+vg:party.referenced_by_beneficiary_via_person_or_entity owl:inverseOf vg:beneficiary.designates_beneficiary_party .
+
+vg:party.referenced_by_benefit_payment_via_payee_id owl:inverseOf vg:benefit_payment.is_paid_to_party .
+
+vg:party.referenced_by_claimant_via_party_id owl:inverseOf vg:claimant.identifies_claimant_party .
+
+vg:party.referenced_by_organization_via_party_id owl:inverseOf vg:organization.has_organization_party_identity .
+
+vg:party.referenced_by_party_role_history_via_party_id owl:inverseOf vg:party_role_history.assigns_role_to_party .
+
+vg:party.referenced_by_payor_via_payor_party owl:inverseOf vg:payor.is_held_by_payor_party .
+
+vg:party.referenced_by_person_via_person_id owl:inverseOf vg:person.has_person_party_identity .
+
+vg:party.referenced_by_policy_owner_via_owner_party owl:inverseOf vg:policy_owner.is_held_by_owner_party .
+
+vg:party.referenced_by_producer_agent_via_producer_party_id owl:inverseOf vg:producer_agent.represents_producer_party .
+
+vg:party_role_history.party_role_history_end_date a owl:DatatypeProperty ;
+    rdfs:label "party_role_history_end_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PartyRoleHistory> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_party_role_history__end_date> ;
+    hub:name "party_role_history_end_date" .
+
+vg:party_role_history.party_role_history_party_id a owl:DatatypeProperty ;
+    rdfs:label "party_role_history_party_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PartyRoleHistory> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_party_role_history__party_id> ;
+    hub:name "party_role_history_party_id" .
+
+vg:party_role_history.party_role_history_policy_number a owl:DatatypeProperty ;
+    rdfs:label "party_role_history_policy_number" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PartyRoleHistory> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_party_role_history__policy_number> ;
+    hub:name "party_role_history_policy_number" .
+
+vg:party_role_history.party_role_history_role_owner_payor_insured_etc a owl:DatatypeProperty ;
+    rdfs:label "party_role_history_role_owner_payor_insured_etc" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PartyRoleHistory> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_party_role_history__role_code> ;
+    hub:name "party_role_history_role_owner_payor_insured_etc" .
+
+vg:party_role_history.party_role_history_start_date a owl:DatatypeProperty ;
+    rdfs:label "party_role_history_start_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PartyRoleHistory> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_party_role_history__start_date> ;
+    hub:name "party_role_history_start_date" .
+
+vg:party_role_history.referenced_by_insured_life_via_policy_role_assignment owl:inverseOf vg:insured_life.has_insured_role_assignment .
+
+vg:party_role_history.referenced_by_payor_via_policy_role_assignment owl:inverseOf vg:payor.has_payor_assignment .
+
+vg:party_role_history.referenced_by_policy_owner_via_policy_role_assignment owl:inverseOf vg:policy_owner.has_ownership_assignment .
+
+vg:payment_method.payment_method_description a owl:DatatypeProperty ;
+    rdfs:label "payment_method_description" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PaymentMethod> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_payment_method__description> ;
+    hub:name "payment_method_description" .
+
+vg:payment_method.payment_method_method_name a owl:DatatypeProperty ;
+    rdfs:label "payment_method_method_name" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PaymentMethod> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_payment_method__method_name> ;
+    hub:name "payment_method_method_name" .
+
+vg:payment_method.referenced_by_benefit_payment_via_payment_method owl:inverseOf vg:benefit_payment.uses_payment_method .
+
+vg:payment_method.referenced_by_payor_via_payment_method owl:inverseOf vg:payor.prefers_payment_method .
+
+vg:payment_method.referenced_by_premium_payment_via_payment_method owl:inverseOf vg:premium_payment.uses_payment_method .
+
+vg:payor.payor_bank_or_account_reference a owl:DatatypeProperty ;
+    rdfs:label "payor_bank_or_account_reference" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Payor> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_payor__bank_account_reference> ;
+    hub:name "payor_bank_or_account_reference" .
+
+vg:payor.payor_billing_frequency a owl:DatatypeProperty ;
+    rdfs:label "payor_billing_frequency" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Payor> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_payor__billing_frequency> ;
+    hub:name "payor_billing_frequency" .
+
+vg:payor.payor_payment_method a owl:DatatypeProperty ;
+    rdfs:label "payor_payment_method" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Payor> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_payor__payment_method_code> ;
+    hub:name "payor_payment_method" .
+
+vg:payor.payor_payor_party a owl:DatatypeProperty ;
+    rdfs:label "payor_payor_party" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Payor> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_payor__party_id> ;
+    hub:name "payor_payor_party" .
+
+vg:payor.payor_policy_role_assignment a owl:DatatypeProperty ;
+    rdfs:label "payor_policy_role_assignment" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Payor> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_payor__role_history_id> ;
+    hub:name "payor_policy_role_assignment" .
+
+vg:payor.payor_relationship_to_owner a owl:DatatypeProperty ;
+    rdfs:label "payor_relationship_to_owner" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Payor> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_payor__relationship_to_owner_code> ;
+    hub:name "payor_relationship_to_owner" .
+
+vg:payor.referenced_by_premium_payment_via_payor_id owl:inverseOf vg:premium_payment.is_made_by_payor .
+
+vg:person.person_address a owl:DatatypeProperty ;
+    rdfs:label "person_address" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Person> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_person__address> ;
+    hub:name "person_address" .
+
+vg:person.person_citizenship a owl:DatatypeProperty ;
+    rdfs:label "person_citizenship" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Person> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_person__citizenship> ;
+    hub:name "person_citizenship" .
+
+vg:person.person_date_of_birth a owl:DatatypeProperty ;
+    rdfs:label "person_date_of_birth" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Person> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_person__date_of_birth> ;
+    hub:name "person_date_of_birth" .
+
+vg:person.person_email a owl:DatatypeProperty ;
+    rdfs:label "person_email" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Person> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_person__email> ;
+    hub:name "person_email" .
+
+vg:person.person_first_name a owl:DatatypeProperty ;
+    rdfs:label "person_first_name" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Person> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_person__first_name> ;
+    hub:name "person_first_name" .
+
+vg:person.person_gender a owl:DatatypeProperty ;
+    rdfs:label "person_gender" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Person> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_person__gender> ;
+    hub:name "person_gender" .
+
+vg:person.person_household_id a owl:DatatypeProperty ;
+    rdfs:label "person_household_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Person> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_person__household_id> ;
+    hub:name "person_household_id" .
+
+vg:person.person_last_name a owl:DatatypeProperty ;
+    rdfs:label "person_last_name" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Person> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_person__last_name> ;
+    hub:name "person_last_name" .
+
+vg:person.person_phone a owl:DatatypeProperty ;
+    rdfs:label "person_phone" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Person> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_person__phone> ;
+    hub:name "person_phone" .
+
+vg:person.person_residency a owl:DatatypeProperty ;
+    rdfs:label "person_residency" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Person> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_person__residency> ;
+    hub:name "person_residency" .
+
+vg:person.person_ssn_or_tax_identifier a owl:DatatypeProperty ;
+    rdfs:label "person_ssn_or_tax_identifier" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Person> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_person__ssn_tax_id> ;
+    hub:name "person_ssn_or_tax_identifier" .
+
+vg:person.referenced_by_claim_via_examiner_id owl:inverseOf vg:claim.is_examined_by .
+
+vg:person.referenced_by_insured_life_via_insured_person owl:inverseOf vg:insured_life.is_insured_person .
+
+vg:person.referenced_by_underwriting_case_via_underwriter owl:inverseOf vg:underwriting_case.is_assigned_to_underwriter .
+
+vg:policy_loan.policy_loan_accrued_interest a owl:DatatypeProperty ;
+    rdfs:label "policy_loan_accrued_interest" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyLoan> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_loan__accrued_interest> ;
+    hub:name "policy_loan_accrued_interest" .
+
+vg:policy_loan.policy_loan_currency a owl:DatatypeProperty ;
+    rdfs:label "policy_loan_currency" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyLoan> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_loan__currency_code> ;
+    hub:name "policy_loan_currency" .
+
+vg:policy_loan.policy_loan_interest_rate a owl:DatatypeProperty ;
+    rdfs:label "policy_loan_interest_rate" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyLoan> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_loan__interest_rate> ;
+    hub:name "policy_loan_interest_rate" .
+
+vg:policy_loan.policy_loan_loan_date a owl:DatatypeProperty ;
+    rdfs:label "policy_loan_loan_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyLoan> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_loan__loan_date> ;
+    hub:name "policy_loan_loan_date" .
+
+vg:policy_loan.policy_loan_outstanding_balance a owl:DatatypeProperty ;
+    rdfs:label "policy_loan_outstanding_balance" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyLoan> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_loan__outstanding_balance> ;
+    hub:name "policy_loan_outstanding_balance" .
+
+vg:policy_loan.policy_loan_policy_number a owl:DatatypeProperty ;
+    rdfs:label "policy_loan_policy_number" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyLoan> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_loan__policy_number> ;
+    hub:name "policy_loan_policy_number" .
+
+vg:policy_loan.policy_loan_principal_amount a owl:DatatypeProperty ;
+    rdfs:label "policy_loan_principal_amount" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyLoan> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_loan__principal_amount> ;
+    hub:name "policy_loan_principal_amount" .
+
+vg:policy_loan.policy_loan_status a owl:DatatypeProperty ;
+    rdfs:label "policy_loan_status" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyLoan> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_loan__status> ;
+    hub:name "policy_loan_status" .
+
+vg:policy_owner.policy_owner_owner_party a owl:DatatypeProperty ;
+    rdfs:label "policy_owner_owner_party" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyOwner> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_owner__party_id> ;
+    hub:name "policy_owner_owner_party" .
+
+vg:policy_owner.policy_owner_ownership_end_date a owl:DatatypeProperty ;
+    rdfs:label "policy_owner_ownership_end_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyOwner> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_owner__ownership_end_date> ;
+    hub:name "policy_owner_ownership_end_date" .
+
+vg:policy_owner.policy_owner_ownership_percentage a owl:DatatypeProperty ;
+    rdfs:label "policy_owner_ownership_percentage" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyOwner> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_owner__ownership_pct> ;
+    hub:name "policy_owner_ownership_percentage" .
+
+vg:policy_owner.policy_owner_ownership_start_date a owl:DatatypeProperty ;
+    rdfs:label "policy_owner_ownership_start_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyOwner> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_owner__ownership_start_date> ;
+    hub:name "policy_owner_ownership_start_date" .
+
+vg:policy_owner.policy_owner_policy_role_assignment a owl:DatatypeProperty ;
+    rdfs:label "policy_owner_policy_role_assignment" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyOwner> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_owner__role_history_id> ;
+    hub:name "policy_owner_policy_role_assignment" .
+
+vg:policy_owner.policy_owner_relationship_to_insured a owl:DatatypeProperty ;
+    rdfs:label "policy_owner_relationship_to_insured" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyOwner> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_owner__relationship_to_insured_code> ;
+    hub:name "policy_owner_relationship_to_insured" .
+
+vg:policy_owner.policy_owner_tax_status a owl:DatatypeProperty ;
+    rdfs:label "policy_owner_tax_status" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyOwner> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_owner__tax_status> ;
+    hub:name "policy_owner_tax_status" .
+
+vg:policy_owner.referenced_by_life_policy_contract_via_primary_policy_owner owl:inverseOf vg:life_policy_contract.has_primary_owner .
+
+vg:policy_status_history.policy_status_history_effective_date a owl:DatatypeProperty ;
+    rdfs:label "policy_status_history_effective_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyStatusHistory> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_status_history__effective_date> ;
+    hub:name "policy_status_history_effective_date" .
+
+vg:policy_status_history.policy_status_history_policy_number a owl:DatatypeProperty ;
+    rdfs:label "policy_status_history_policy_number" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyStatusHistory> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_status_history__policy_number> ;
+    hub:name "policy_status_history_policy_number" .
+
+vg:policy_status_history.policy_status_history_previous_status a owl:DatatypeProperty ;
+    rdfs:label "policy_status_history_previous_status" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyStatusHistory> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_status_history__previous_status> ;
+    hub:name "policy_status_history_previous_status" .
+
+vg:policy_status_history.policy_status_history_reason_code a owl:DatatypeProperty ;
+    rdfs:label "policy_status_history_reason_code" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyStatusHistory> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_status_history__reason_code> ;
+    hub:name "policy_status_history_reason_code" .
+
+vg:policy_status_history.policy_status_history_status a owl:DatatypeProperty ;
+    rdfs:label "policy_status_history_status" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyStatusHistory> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_status_history__status> ;
+    hub:name "policy_status_history_status" .
+
+vg:policy_transaction.policy_transaction_currency a owl:DatatypeProperty ;
+    rdfs:label "policy_transaction_currency" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyTransaction> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_transaction__currency_code> ;
+    hub:name "policy_transaction_currency" .
+
+vg:policy_transaction.policy_transaction_effective_date a owl:DatatypeProperty ;
+    rdfs:label "policy_transaction_effective_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyTransaction> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_transaction__effective_date> ;
+    hub:name "policy_transaction_effective_date" .
+
+vg:policy_transaction.policy_transaction_policy_number a owl:DatatypeProperty ;
+    rdfs:label "policy_transaction_policy_number" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyTransaction> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_transaction__policy_number> ;
+    hub:name "policy_transaction_policy_number" .
+
+vg:policy_transaction.policy_transaction_process_date a owl:DatatypeProperty ;
+    rdfs:label "policy_transaction_process_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyTransaction> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_transaction__process_date> ;
+    hub:name "policy_transaction_process_date" .
+
+vg:policy_transaction.policy_transaction_status a owl:DatatypeProperty ;
+    rdfs:label "policy_transaction_status" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyTransaction> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_transaction__status> ;
+    hub:name "policy_transaction_status" .
+
+vg:policy_transaction.policy_transaction_transaction_amount a owl:DatatypeProperty ;
+    rdfs:label "policy_transaction_transaction_amount" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyTransaction> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_transaction__amount> ;
+    hub:name "policy_transaction_transaction_amount" .
+
+vg:policy_transaction.policy_transaction_transaction_type_change_update_etc a owl:DatatypeProperty ;
+    rdfs:label "policy_transaction_transaction_type_change_update_etc" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyTransaction> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_transaction__transaction_type> ;
+    hub:name "policy_transaction_transaction_type_change_update_etc" .
+
+vg:premium.premium_currency a owl:DatatypeProperty ;
+    rdfs:label "premium_currency" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Premium> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_premium__currency_code> ;
+    hub:name "premium_currency" .
+
+vg:premium.premium_due_date a owl:DatatypeProperty ;
+    rdfs:label "premium_due_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Premium> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_premium__due_date> ;
+    hub:name "premium_due_date" .
+
+vg:premium.premium_frequency a owl:DatatypeProperty ;
+    rdfs:label "premium_frequency" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Premium> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_premium__frequency> ;
+    hub:name "premium_frequency" .
+
+vg:premium.premium_policy_number a owl:DatatypeProperty ;
+    rdfs:label "premium_policy_number" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Premium> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_premium__policy_number> ;
+    hub:name "premium_policy_number" .
+
+vg:premium.premium_premium_mode a owl:DatatypeProperty ;
+    rdfs:label "premium_premium_mode" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Premium> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_premium__premium_mode> ;
+    hub:name "premium_premium_mode" .
+
+vg:premium.premium_premium_status a owl:DatatypeProperty ;
+    rdfs:label "premium_premium_status" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Premium> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_premium__premium_status> ;
+    hub:name "premium_premium_status" .
+
+vg:premium.premium_premium_type_modal_planned_or_minimum a owl:DatatypeProperty ;
+    rdfs:label "premium_premium_type_modal_planned_or_minimum" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Premium> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_premium__premium_type> ;
+    hub:name "premium_premium_type_modal_planned_or_minimum" .
+
+vg:premium.premium_scheduled_premium_amount a owl:DatatypeProperty ;
+    rdfs:label "premium_scheduled_premium_amount" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Premium> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_premium__amount> ;
+    hub:name "premium_scheduled_premium_amount" .
+
+vg:premium.referenced_by_premium_payment_via_premium_id owl:inverseOf vg:premium_payment.is_applied_to_premium .
+
+vg:premium_payment.premium_payment_applied_date a owl:DatatypeProperty ;
+    rdfs:label "premium_payment_applied_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PremiumPayment> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_premium_payment__applied_date> ;
+    hub:name "premium_payment_applied_date" .
+
+vg:premium_payment.premium_payment_currency a owl:DatatypeProperty ;
+    rdfs:label "premium_payment_currency" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PremiumPayment> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_premium_payment__currency_code> ;
+    hub:name "premium_payment_currency" .
+
+vg:premium_payment.premium_payment_payment_amount a owl:DatatypeProperty ;
+    rdfs:label "premium_payment_payment_amount" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PremiumPayment> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_premium_payment__amount> ;
+    hub:name "premium_payment_payment_amount" .
+
+vg:premium_payment.premium_payment_payment_date a owl:DatatypeProperty ;
+    rdfs:label "premium_payment_payment_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PremiumPayment> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_premium_payment__payment_date> ;
+    hub:name "premium_payment_payment_date" .
+
+vg:premium_payment.premium_payment_payment_method a owl:DatatypeProperty ;
+    rdfs:label "premium_payment_payment_method" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PremiumPayment> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_premium_payment__payment_method_code> ;
+    hub:name "premium_payment_payment_method" .
+
+vg:premium_payment.premium_payment_payor_id a owl:DatatypeProperty ;
+    rdfs:label "premium_payment_payor_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PremiumPayment> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_premium_payment__payor_id> ;
+    hub:name "premium_payment_payor_id" .
+
+vg:premium_payment.premium_payment_policy_number a owl:DatatypeProperty ;
+    rdfs:label "premium_payment_policy_number" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PremiumPayment> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_premium_payment__policy_number> ;
+    hub:name "premium_payment_policy_number" .
+
+vg:premium_payment.premium_payment_premium_id a owl:DatatypeProperty ;
+    rdfs:label "premium_payment_premium_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PremiumPayment> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_premium_payment__premium_id> ;
+    hub:name "premium_payment_premium_id" .
+
+vg:premium_payment.premium_payment_status a owl:DatatypeProperty ;
+    rdfs:label "premium_payment_status" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PremiumPayment> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_premium_payment__status> ;
+    hub:name "premium_payment_status" .
+
+vg:premium_payment.premium_payment_transaction_type a owl:DatatypeProperty ;
+    rdfs:label "premium_payment_transaction_type" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PremiumPayment> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_premium_payment__transaction_type> ;
+    hub:name "premium_payment_transaction_type" .
+
+vg:premium_payment.referenced_by_receipt_via_premium_payment_id owl:inverseOf vg:receipt.acknowledges_premium_payment .
+
+vg:producer_agent.producer_agent_agency_id a owl:DatatypeProperty ;
+    rdfs:label "producer_agent_agency_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Producer> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_producer__agency_id> ;
+    hub:name "producer_agent_agency_id" .
+
+vg:producer_agent.producer_agent_appointment_status a owl:DatatypeProperty ;
+    rdfs:label "producer_agent_appointment_status" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Producer> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_producer__appointment_status> ;
+    hub:name "producer_agent_appointment_status" .
+
+vg:producer_agent.producer_agent_commission_schedule a owl:DatatypeProperty ;
+    rdfs:label "producer_agent_commission_schedule" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Producer> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_producer__commission_schedule> ;
+    hub:name "producer_agent_commission_schedule" .
+
+vg:producer_agent.producer_agent_license_number a owl:DatatypeProperty ;
+    rdfs:label "producer_agent_license_number" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Producer> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_producer__license_number> ;
+    hub:name "producer_agent_license_number" .
+
+vg:producer_agent.producer_agent_license_state a owl:DatatypeProperty ;
+    rdfs:label "producer_agent_license_state" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Producer> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_producer__license_state_code> ;
+    hub:name "producer_agent_license_state" .
+
+vg:producer_agent.producer_agent_national_producer_number_npn a owl:DatatypeProperty ;
+    rdfs:label "producer_agent_national_producer_number_npn" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Producer> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_producer__national_producer_number> ;
+    hub:name "producer_agent_national_producer_number_npn" .
+
+vg:producer_agent.producer_agent_producer_name a owl:DatatypeProperty ;
+    rdfs:label "producer_agent_producer_name" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Producer> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_producer__producer_name> ;
+    hub:name "producer_agent_producer_name" .
+
+vg:producer_agent.producer_agent_producer_party_id a owl:DatatypeProperty ;
+    rdfs:label "producer_agent_producer_party_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Producer> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_producer__party_id> ;
+    hub:name "producer_agent_producer_party_id" .
+
+vg:producer_agent.referenced_by_agency_via_managing_producer owl:inverseOf vg:agency.is_managed_by_producer .
+
+vg:producer_agent.referenced_by_life_policy_contract_via_writing_producer owl:inverseOf vg:life_policy_contract.is_written_by_producer .
+
+vg:product_category.product_category_category_name a owl:DatatypeProperty ;
+    rdfs:label "product_category_category_name" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#ProductCategory> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_product_category__category_name> ;
+    hub:name "product_category_category_name" .
+
+vg:product_category.product_category_description a owl:DatatypeProperty ;
+    rdfs:label "product_category_description" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#ProductCategory> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_product_category__description> ;
+    hub:name "product_category_description" .
+
+vg:product_category.product_category_line_of_business a owl:DatatypeProperty ;
+    rdfs:label "product_category_line_of_business" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#ProductCategory> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_product_category__line_of_business> ;
+    hub:name "product_category_line_of_business" .
+
+vg:product_category.referenced_by_life_product_via_product_category owl:inverseOf vg:life_product.belongs_to_product_category .
+
+vg:product_state_availability.product_state_availability_available_product a owl:DatatypeProperty ;
+    rdfs:label "product_state_availability_available_product" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#ProductStateAvailability> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_product_state_availability__product_id> ;
+    hub:name "product_state_availability_available_product" .
+
+vg:product_state_availability.product_state_availability_state_or_territory a owl:DatatypeProperty ;
+    rdfs:label "product_state_availability_state_or_territory" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#ProductStateAvailability> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_product_state_availability__state_code> ;
+    hub:name "product_state_availability_state_or_territory" .
+
+vg:receipt.receipt_channel a owl:DatatypeProperty ;
+    rdfs:label "receipt_channel" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Receipt> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_receipt__channel_code> ;
+    hub:name "receipt_channel" .
+
+vg:receipt.receipt_currency a owl:DatatypeProperty ;
+    rdfs:label "receipt_currency" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Receipt> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_receipt__currency_code> ;
+    hub:name "receipt_currency" .
+
+vg:receipt.receipt_premium_payment_id a owl:DatatypeProperty ;
+    rdfs:label "receipt_premium_payment_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Receipt> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_receipt__payment_id> ;
+    hub:name "receipt_premium_payment_id" .
+
+vg:receipt.receipt_receipt_date a owl:DatatypeProperty ;
+    rdfs:label "receipt_receipt_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Receipt> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_receipt__receipt_date> ;
+    hub:name "receipt_receipt_date" .
+
+vg:receipt.receipt_receipt_number a owl:DatatypeProperty ;
+    rdfs:label "receipt_receipt_number" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Receipt> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_receipt__receipt_number> ;
+    hub:name "receipt_receipt_number" .
+
+vg:receipt.receipt_receipted_amount a owl:DatatypeProperty ;
+    rdfs:label "receipt_receipted_amount" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Receipt> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_receipt__amount> ;
+    hub:name "receipt_receipted_amount" .
+
+vg:receipt.receipt_status a owl:DatatypeProperty ;
+    rdfs:label "receipt_status" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Receipt> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_receipt__status> ;
+    hub:name "receipt_status" .
+
+vg:relationship_type.referenced_by_beneficiary_via_relationship_to_insured owl:inverseOf vg:beneficiary.has_beneficiary_relationship_to_insured .
+
+vg:relationship_type.referenced_by_claimant_via_relationship_to_insured owl:inverseOf vg:claimant.has_relationship_to_insured .
+
+vg:relationship_type.referenced_by_payor_via_relationship_to_owner owl:inverseOf vg:payor.has_payor_relationship_to_owner .
+
+vg:relationship_type.referenced_by_policy_owner_via_relationship_to_insured owl:inverseOf vg:policy_owner.has_owner_relationship_to_insured .
+
+vg:relationship_type.relationship_type_category_family_or_legal a owl:DatatypeProperty ;
+    rdfs:label "relationship_type_category_family_or_legal" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#RelationshipType> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_relationship_type__category> ;
+    hub:name "relationship_type_category_family_or_legal" .
+
+vg:relationship_type.relationship_type_relationship_description a owl:DatatypeProperty ;
+    rdfs:label "relationship_type_relationship_description" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#RelationshipType> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_relationship_type__relationship_description> ;
+    hub:name "relationship_type_relationship_description" .
+
+vg:rider.rider_coverage_amount a owl:DatatypeProperty ;
+    rdfs:label "rider_coverage_amount" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Rider> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_rider__coverage_amount> ;
+    hub:name "rider_coverage_amount" .
+
+vg:rider.rider_effective_date a owl:DatatypeProperty ;
+    rdfs:label "rider_effective_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Rider> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_rider__effective_date> ;
+    hub:name "rider_effective_date" .
+
+vg:rider.rider_expiry_date a owl:DatatypeProperty ;
+    rdfs:label "rider_expiry_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Rider> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_rider__expiry_date> ;
+    hub:name "rider_expiry_date" .
+
+vg:rider.rider_policy_number a owl:DatatypeProperty ;
+    rdfs:label "rider_policy_number" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Rider> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_rider__policy_number> ;
+    hub:name "rider_policy_number" .
+
+vg:rider.rider_rider_premium a owl:DatatypeProperty ;
+    rdfs:label "rider_rider_premium" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Rider> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_rider__rider_premium> ;
+    hub:name "rider_rider_premium" .
+
+vg:rider.rider_rider_status a owl:DatatypeProperty ;
+    rdfs:label "rider_rider_status" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Rider> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_rider__rider_status> ;
+    hub:name "rider_rider_status" .
+
+vg:rider.rider_rider_type a owl:DatatypeProperty ;
+    rdfs:label "rider_rider_type" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Rider> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_rider__rider_type> ;
+    hub:name "rider_rider_type" .
+
+vg:risk_class.referenced_by_insured_life_via_risk_class owl:inverseOf vg:insured_life.has_insured_risk_class .
+
+vg:risk_class.referenced_by_underwriting_case_via_risk_class owl:inverseOf vg:underwriting_case.assigns_risk_class .
+
+vg:risk_class.risk_class_class_name a owl:DatatypeProperty ;
+    rdfs:label "risk_class_class_name" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#RiskClass> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_risk_class__class_name> ;
+    hub:name "risk_class_class_name" .
+
+vg:risk_class.risk_class_flat_extra a owl:DatatypeProperty ;
+    rdfs:label "risk_class_flat_extra" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#RiskClass> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_risk_class__flat_extra> ;
+    hub:name "risk_class_flat_extra" .
+
+vg:risk_class.risk_class_preferred_standard_or_substandard a owl:DatatypeProperty ;
+    rdfs:label "risk_class_preferred_standard_or_substandard" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#RiskClass> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_risk_class__classification> ;
+    hub:name "risk_class_preferred_standard_or_substandard" .
+
+vg:risk_class.risk_class_smoker_class a owl:DatatypeProperty ;
+    rdfs:label "risk_class_smoker_class" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#RiskClass> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_risk_class__smoker_class> ;
+    hub:name "risk_class_smoker_class" .
+
+vg:risk_class.risk_class_table_rating a owl:DatatypeProperty ;
+    rdfs:label "risk_class_table_rating" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#RiskClass> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_risk_class__table_rating> ;
+    hub:name "risk_class_table_rating" .
+
+vg:state_or_territory.referenced_by_application_via_state owl:inverseOf vg:application.is_applied_for_in .
+
+vg:state_or_territory.referenced_by_life_policy_contract_via_issue_state owl:inverseOf vg:life_policy_contract.is_issued_in .
+
+vg:state_or_territory.referenced_by_producer_agent_via_license_state owl:inverseOf vg:producer_agent.is_licensed_in .
+
+vg:state_or_territory.referenced_by_product_state_availability_via_state_or_territ owl:inverseOf vg:product_state_availability.available_in_jurisdiction .
+
+vg:state_or_territory.state_or_territory_country a owl:DatatypeProperty ;
+    rdfs:label "state_or_territory_country" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#StateTerritory> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_state_territory__country> ;
+    hub:name "state_or_territory_country" .
+
+vg:state_or_territory.state_or_territory_region a owl:DatatypeProperty ;
+    rdfs:label "state_or_territory_region" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#StateTerritory> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_state_territory__region> ;
+    hub:name "state_or_territory_region" .
+
+vg:state_or_territory.state_or_territory_state_or_territory_name a owl:DatatypeProperty ;
+    rdfs:label "state_or_territory_state_or_territory_name" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#StateTerritory> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_state_territory__state_name> ;
+    hub:name "state_or_territory_state_or_territory_name" .
+
+vg:surrender.surrender_currency a owl:DatatypeProperty ;
+    rdfs:label "surrender_currency" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Surrender> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_surrender__currency_code> ;
+    hub:name "surrender_currency" .
+
+vg:surrender.surrender_effective_date a owl:DatatypeProperty ;
+    rdfs:label "surrender_effective_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Surrender> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_surrender__effective_date> ;
+    hub:name "surrender_effective_date" .
+
+vg:surrender.surrender_gross_surrender_value a owl:DatatypeProperty ;
+    rdfs:label "surrender_gross_surrender_value" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Surrender> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_surrender__gross_surrender_value> ;
+    hub:name "surrender_gross_surrender_value" .
+
+vg:surrender.surrender_loan_offset a owl:DatatypeProperty ;
+    rdfs:label "surrender_loan_offset" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Surrender> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_surrender__loan_offset> ;
+    hub:name "surrender_loan_offset" .
+
+vg:surrender.surrender_net_proceeds a owl:DatatypeProperty ;
+    rdfs:label "surrender_net_proceeds" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Surrender> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_surrender__net_proceeds> ;
+    hub:name "surrender_net_proceeds" .
+
+vg:surrender.surrender_policy_number a owl:DatatypeProperty ;
+    rdfs:label "surrender_policy_number" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Surrender> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_surrender__policy_number> ;
+    hub:name "surrender_policy_number" .
+
+vg:surrender.surrender_request_date a owl:DatatypeProperty ;
+    rdfs:label "surrender_request_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Surrender> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_surrender__request_date> ;
+    hub:name "surrender_request_date" .
+
+vg:surrender.surrender_surrender_charge a owl:DatatypeProperty ;
+    rdfs:label "surrender_surrender_charge" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Surrender> ;
+    rdfs:range xsd:decimal ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_surrender__surrender_charge> ;
+    hub:name "surrender_surrender_charge" .
+
+vg:underwriting_case.referenced_by_medical_evidence_via_underwriting_case owl:inverseOf vg:medical_evidence.supports_underwriting_case .
+
+vg:underwriting_case.underwriting_case_application a owl:DatatypeProperty ;
+    rdfs:label "underwriting_case_application" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#UnderwritingCase> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_underwriting_case__application_id> ;
+    hub:name "underwriting_case_application" .
+
+vg:underwriting_case.underwriting_case_case_status a owl:DatatypeProperty ;
+    rdfs:label "underwriting_case_case_status" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#UnderwritingCase> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_underwriting_case__case_status> ;
+    hub:name "underwriting_case_case_status" .
+
+vg:underwriting_case.underwriting_case_decision a owl:DatatypeProperty ;
+    rdfs:label "underwriting_case_decision" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#UnderwritingCase> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_underwriting_case__decision_code> ;
+    hub:name "underwriting_case_decision" .
+
+vg:underwriting_case.underwriting_case_decision_date a owl:DatatypeProperty ;
+    rdfs:label "underwriting_case_decision_date" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#UnderwritingCase> ;
+    rdfs:range xsd:date ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_underwriting_case__decision_date> ;
+    hub:name "underwriting_case_decision_date" .
+
+vg:underwriting_case.underwriting_case_insured a owl:DatatypeProperty ;
+    rdfs:label "underwriting_case_insured" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#UnderwritingCase> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_underwriting_case__insured_id> ;
+    hub:name "underwriting_case_insured" .
+
+vg:underwriting_case.underwriting_case_rating_or_table a owl:DatatypeProperty ;
+    rdfs:label "underwriting_case_rating_or_table" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#UnderwritingCase> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_underwriting_case__rating_table> ;
+    hub:name "underwriting_case_rating_or_table" .
+
+vg:underwriting_case.underwriting_case_risk_class a owl:DatatypeProperty ;
+    rdfs:label "underwriting_case_risk_class" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#UnderwritingCase> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_underwriting_case__risk_class_id> ;
+    hub:name "underwriting_case_risk_class" .
+
+vg:underwriting_case.underwriting_case_underwriter a owl:DatatypeProperty ;
+    rdfs:label "underwriting_case_underwriter" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#UnderwritingCase> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_underwriting_case__underwriter_person_id> ;
+    hub:name "underwriting_case_underwriter" .
+
+vg:underwriting_decision.referenced_by_underwriting_case_via_decision owl:inverseOf vg:underwriting_case.records_underwriting_decision .
+
+vg:underwriting_decision.underwriting_decision_decision_name a owl:DatatypeProperty ;
+    rdfs:label "underwriting_decision_decision_name" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#UwDecision> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_uw_decision__decision_name> ;
+    hub:name "underwriting_decision_decision_name" .
+
+vg:underwriting_decision.underwriting_decision_description a owl:DatatypeProperty ;
+    rdfs:label "underwriting_decision_description" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#UwDecision> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_uw_decision__description> ;
+    hub:name "underwriting_decision_description" .
+
+hub:Measure a owl:Class ;
+    rdfs:label "Measure" .
+
+hub:basis a owl:AnnotationProperty .
+
+hub:expression a owl:AnnotationProperty .
+
+hub:filter a owl:AnnotationProperty .
+
+hub:joinOn a owl:AnnotationProperty .
+
+hub:mappedTable a owl:AnnotationProperty .
+
+hub:mask a owl:AnnotationProperty .
+
+hub:name a owl:AnnotationProperty .
+
+hub:onConcept a owl:AnnotationProperty .
+
+hub:rowFilter a owl:AnnotationProperty .
+
+hub:rule a owl:AnnotationProperty .
+
+hub:sensitive a owl:AnnotationProperty .
+
+hub:subjectArea a owl:AnnotationProperty .
+
+hub:term a owl:AnnotationProperty .
+
+hub:transitiveDepth a owl:AnnotationProperty .
+
+vg:agency.agency_agency_id a owl:DatatypeProperty ;
+    rdfs:label "agency_agency_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Agency> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_agency__agency_id> ;
+    hub:name "agency_agency_id" .
+
+vg:agency.has_agency_organization a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has_agency_organization" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Agency> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Organization> ;
+    hub:basis "declared" ;
+    hub:joinOn "agency_organization_party_id = organization.organization_party_id" ;
+    hub:name "has_agency_organization" .
+
+vg:agency.is_appointed_by_carrier a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_appointed_by_carrier" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Agency> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Carrier> ;
+    hub:basis "declared" ;
+    hub:joinOn "agency_appointing_carrier = carrier.carrier_carrier_id" ;
+    hub:name "is_appointed_by_carrier" .
+
+vg:agency.is_managed_by_producer a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_managed_by_producer" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Agency> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Producer> ;
+    hub:basis "declared" ;
+    hub:joinOn "agency_managing_producer = producer_agent.producer_agent_producer_id" ;
+    hub:name "is_managed_by_producer" .
+
+vg:application.application_application_id a owl:DatatypeProperty ;
+    rdfs:label "application_application_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Application> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_application__application_id> ;
+    hub:name "application_application_id" .
+
+vg:application.is_applied_for_in a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_applied_for_in" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Application> ;
+    rdfs:range <https://example.org/ontology/life-insurance#StateTerritory> ;
+    hub:basis "declared" ;
+    hub:joinOn "application_state = state_or_territory.state_or_territory_state_or_territory_code" ;
+    hub:name "is_applied_for_in" .
+
+vg:application.is_submitted_by_applicant a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_submitted_by_applicant" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Application> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Party> ;
+    hub:basis "declared" ;
+    hub:joinOn "application_applicant = party.party_party_id" ;
+    hub:name "is_submitted_by_applicant" .
+
+vg:application.is_submitted_through_channel a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_submitted_through_channel" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Application> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Channel> ;
+    hub:basis "declared" ;
+    hub:joinOn "application_channel = channel.channel_channel_code" ;
+    hub:name "is_submitted_through_channel" .
+
+vg:application.requests_product a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "requests_product" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Application> ;
+    rdfs:range <https://example.org/ontology/life-insurance#LifeProduct> ;
+    hub:basis "declared" ;
+    hub:joinOn "application_product = life_product.life_product_product_id" ;
+    hub:name "requests_product" .
+
+vg:beneficiary.beneficiary_beneficiary_id a owl:DatatypeProperty ;
+    rdfs:label "beneficiary_beneficiary_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Beneficiary> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_beneficiary__beneficiary_id> ;
+    hub:name "beneficiary_beneficiary_id" .
+
+vg:beneficiary.designates_beneficiary_party a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "designates_beneficiary_party" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Beneficiary> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Party> ;
+    hub:basis "declared" ;
+    hub:joinOn "beneficiary_person_or_entity = party.party_party_id" ;
+    hub:name "designates_beneficiary_party" .
+
+vg:beneficiary.has_beneficiary_relationship_to_insured a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has_beneficiary_relationship_to_insured" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Beneficiary> ;
+    rdfs:range <https://example.org/ontology/life-insurance#RelationshipType> ;
+    hub:basis "declared" ;
+    hub:joinOn "beneficiary_relationship_to_insured = relationship_type.relationship_type_relationship_code" ;
+    hub:name "has_beneficiary_relationship_to_insured" .
+
+vg:beneficiary.is_designated_under_policy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_designated_under_policy" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Beneficiary> ;
+    rdfs:range <https://example.org/ontology/life-insurance#LifePolicy> ;
+    hub:basis "declared" ;
+    hub:joinOn "beneficiary_policy_number = life_policy_contract.life_policy_contract_policy_number" ;
+    hub:name "is_designated_under_policy" .
+
+vg:benefit.arises_from_claim a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "arises_from_claim" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Benefit> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Claim> ;
+    hub:basis "declared" ;
+    hub:joinOn "benefit_claim_id = claim.claim_claim_id" ;
+    hub:name "arises_from_claim" .
+
+vg:benefit.benefit_benefit_id a owl:DatatypeProperty ;
+    rdfs:label "benefit_benefit_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Benefit> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_benefit__benefit_id> ;
+    hub:name "benefit_benefit_id" .
+
+vg:benefit.is_denominated_in a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_denominated_in" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Benefit> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Currency> ;
+    hub:basis "declared" ;
+    hub:joinOn "benefit_currency = currency.currency_currency_code" ;
+    hub:name "is_denominated_in" .
+
+vg:benefit.is_provided_by_coverage a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_provided_by_coverage" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Benefit> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Coverage> ;
+    hub:basis "declared" ;
+    hub:joinOn "benefit_coverage_id = coverage.coverage_coverage_id" ;
+    hub:name "is_provided_by_coverage" .
+
+vg:benefit_payment.benefit_payment_benefit_payment_id a owl:DatatypeProperty ;
+    rdfs:label "benefit_payment_benefit_payment_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#BenefitPayment> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_benefit_payment__benefit_payment_id> ;
+    hub:name "benefit_payment_benefit_payment_id" .
+
+vg:benefit_payment.disburses_benefit a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "disburses_benefit" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#BenefitPayment> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Benefit> ;
+    hub:basis "declared" ;
+    hub:joinOn "benefit_payment_benefit_id = benefit.benefit_benefit_id" ;
+    hub:name "disburses_benefit" .
+
+vg:benefit_payment.is_denominated_in a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_denominated_in" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#BenefitPayment> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Currency> ;
+    hub:basis "declared" ;
+    hub:joinOn "benefit_payment_currency = currency.currency_currency_code" ;
+    hub:name "is_denominated_in" .
+
+vg:benefit_payment.is_paid_to_claimant a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_paid_to_claimant" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#BenefitPayment> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Claimant> ;
+    hub:basis "declared" ;
+    hub:joinOn "benefit_payment_payee_claimant_role_when_applicable = claimant.claimant_claimant_id" ;
+    hub:name "is_paid_to_claimant" .
+
+vg:benefit_payment.is_paid_to_party a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_paid_to_party" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#BenefitPayment> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Party> ;
+    hub:basis "declared" ;
+    hub:joinOn "benefit_payment_payee_id = party.party_party_id" ;
+    hub:name "is_paid_to_party" .
+
+vg:benefit_payment.uses_payment_method a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "uses_payment_method" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#BenefitPayment> ;
+    rdfs:range <https://example.org/ontology/life-insurance#PaymentMethod> ;
+    hub:basis "declared" ;
+    hub:joinOn "benefit_payment_payment_method = payment_method.payment_method_method_code" ;
+    hub:name "uses_payment_method" .
+
+vg:carrier.carrier_carrier_id a owl:DatatypeProperty ;
+    rdfs:label "carrier_carrier_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Carrier> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_carrier__carrier_id> ;
+    hub:name "carrier_carrier_id" .
+
+vg:carrier.has_carrier_organization a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has_carrier_organization" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Carrier> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Organization> ;
+    hub:basis "declared" ;
+    hub:joinOn "carrier_organization_party_id = organization.organization_party_id" ;
+    hub:name "has_carrier_organization" .
+
+vg:cash_value.cash_value_cash_value_id a owl:DatatypeProperty ;
+    rdfs:label "cash_value_cash_value_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#CashValue> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_cash_value__cash_value_id> ;
+    hub:name "cash_value_cash_value_id" .
+
+vg:cash_value.is_denominated_in a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_denominated_in" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#CashValue> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Currency> ;
+    hub:basis "declared" ;
+    hub:joinOn "cash_value_currency = currency.currency_currency_code" ;
+    hub:name "is_denominated_in" .
+
+vg:cash_value.values_policy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "values_policy" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#CashValue> ;
+    rdfs:range <https://example.org/ontology/life-insurance#LifePolicy> ;
+    hub:basis "declared" ;
+    hub:joinOn "cash_value_policy_number = life_policy_contract.life_policy_contract_policy_number" ;
+    hub:name "values_policy" .
+
+vg:channel.channel_channel_code a owl:DatatypeProperty ;
+    rdfs:label "channel_channel_code" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Channel> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_channel__channel_code> ;
+    hub:name "channel_channel_code" .
+
+vg:claim.arises_from_event a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "arises_from_event" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Claim> ;
+    rdfs:range <https://example.org/ontology/life-insurance#InsuredEvent> ;
+    hub:basis "declared" ;
+    hub:joinOn "claim_insured_event_id = insured_event.insured_event_event_id" ;
+    hub:name "arises_from_event" .
+
+vg:claim.claim_claim_id a owl:DatatypeProperty ;
+    rdfs:label "claim_claim_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Claim> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_claim__claim_id> ;
+    hub:name "claim_claim_id" .
+
+vg:claim.identifies_primary_claimant a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "identifies_primary_claimant" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Claim> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Claimant> ;
+    hub:basis "declared" ;
+    hub:joinOn "claim_designated_primary_claimant_when_known = claimant.claimant_claimant_id" ;
+    hub:name "identifies_primary_claimant" .
+
+vg:claim.is_examined_by a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_examined_by" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Claim> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Person> ;
+    hub:basis "declared" ;
+    hub:joinOn "claim_examiner_id = person.person_person_id" ;
+    hub:name "is_examined_by" .
+
+vg:claim.is_filed_under_policy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_filed_under_policy" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Claim> ;
+    rdfs:range <https://example.org/ontology/life-insurance#LifePolicy> ;
+    hub:basis "declared" ;
+    hub:joinOn "claim_policy_number = life_policy_contract.life_policy_contract_policy_number" ;
+    hub:name "is_filed_under_policy" .
+
+vg:claimant.claimant_claimant_id a owl:DatatypeProperty ;
+    rdfs:label "claimant_claimant_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Claimant> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_claimant__claimant_id> ;
+    hub:name "claimant_claimant_id" .
+
+vg:claimant.files_claim a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "files_claim" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Claimant> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Claim> ;
+    hub:basis "declared" ;
+    hub:joinOn "claimant_claim_id = claim.claim_claim_id" ;
+    hub:name "files_claim" .
+
+vg:claimant.has_relationship_to_insured a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has_relationship_to_insured" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Claimant> ;
+    rdfs:range <https://example.org/ontology/life-insurance#RelationshipType> ;
+    hub:basis "declared" ;
+    hub:joinOn "claimant_relationship_to_insured = relationship_type.relationship_type_relationship_code" ;
+    hub:name "has_relationship_to_insured" .
+
+vg:claimant.identifies_claimant_party a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "identifies_claimant_party" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Claimant> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Party> ;
+    hub:basis "declared" ;
+    hub:joinOn "claimant_party_id = party.party_party_id" ;
+    hub:name "identifies_claimant_party" .
+
+vg:coverage.coverage_coverage_id a owl:DatatypeProperty ;
+    rdfs:label "coverage_coverage_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Coverage> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_coverage__coverage_id> ;
+    hub:name "coverage_coverage_id" .
+
+vg:coverage.covers_under_policy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "covers_under_policy" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Coverage> ;
+    rdfs:range <https://example.org/ontology/life-insurance#LifePolicy> ;
+    hub:basis "declared" ;
+    hub:joinOn "coverage_policy_number = life_policy_contract.life_policy_contract_policy_number" ;
+    hub:name "covers_under_policy" .
+
+vg:currency.currency_currency_code a owl:DatatypeProperty ;
+    rdfs:label "currency_currency_code" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Currency> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_currency__currency_code> ;
+    hub:name "currency_currency_code" .
+
+vg:household.household_household_id a owl:DatatypeProperty ;
+    rdfs:label "household_household_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Household> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_household__household_id> ;
+    hub:name "household_household_id" .
+
+vg:insured_event.affects_insured_life a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "affects_insured_life" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#InsuredEvent> ;
+    rdfs:range <https://example.org/ontology/life-insurance#InsuredLife> ;
+    hub:basis "declared" ;
+    hub:joinOn "insured_event_insured_life_id = insured_life.insured_life_insured_id" ;
+    hub:name "affects_insured_life" .
+
+vg:insured_event.has_loss_cause a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has_loss_cause" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#InsuredEvent> ;
+    rdfs:range <https://example.org/ontology/life-insurance#LossCause> ;
+    hub:basis "declared" ;
+    hub:joinOn "insured_event_loss_cause = loss_cause.loss_cause_cause_code" ;
+    hub:name "has_loss_cause" .
+
+vg:insured_event.insured_event_event_id a owl:DatatypeProperty ;
+    rdfs:label "insured_event_event_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#InsuredEvent> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_insured_event__event_id> ;
+    hub:name "insured_event_event_id" .
+
+vg:insured_life.has_insured_risk_class a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has_insured_risk_class" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#InsuredLife> ;
+    rdfs:range <https://example.org/ontology/life-insurance#RiskClass> ;
+    hub:basis "declared" ;
+    hub:joinOn "insured_life_risk_class = risk_class.risk_class_risk_class_id" ;
+    hub:name "has_insured_risk_class" .
+
+vg:insured_life.has_insured_role_assignment a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has_insured_role_assignment" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#InsuredLife> ;
+    rdfs:range <https://example.org/ontology/life-insurance#PartyRoleHistory> ;
+    hub:basis "declared" ;
+    hub:joinOn "insured_life_policy_role_assignment = party_role_history.party_role_history_role_history_id" ;
+    hub:name "has_insured_role_assignment" .
+
+vg:insured_life.has_occupation a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has_occupation" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#InsuredLife> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Occupation> ;
+    hub:basis "declared" ;
+    hub:joinOn "insured_life_occupation = occupation.occupation_occupation_code" ;
+    hub:name "has_occupation" .
+
+vg:insured_life.insured_life_insured_id a owl:DatatypeProperty ;
+    rdfs:label "insured_life_insured_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#InsuredLife> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_insured_life__insured_id> ;
+    hub:name "insured_life_insured_id" .
+
+vg:insured_life.is_insured_person a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_insured_person" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#InsuredLife> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Person> ;
+    hub:basis "declared" ;
+    hub:joinOn "insured_life_insured_person = person.person_person_id" ;
+    hub:name "is_insured_person" .
+
+vg:life_policy_contract.has_primary_insured a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has_primary_insured" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifePolicy> ;
+    rdfs:range <https://example.org/ontology/life-insurance#InsuredLife> ;
+    hub:basis "declared" ;
+    hub:joinOn "life_policy_contract_primary_insured = insured_life.insured_life_insured_id" ;
+    hub:name "has_primary_insured" .
+
+vg:life_policy_contract.has_primary_owner a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has_primary_owner" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifePolicy> ;
+    rdfs:range <https://example.org/ontology/life-insurance#PolicyOwner> ;
+    hub:basis "declared" ;
+    hub:joinOn "life_policy_contract_primary_policy_owner = policy_owner.policy_owner_owner_id" ;
+    hub:name "has_primary_owner" .
+
+vg:life_policy_contract.is_based_on_product a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_based_on_product" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifePolicy> ;
+    rdfs:range <https://example.org/ontology/life-insurance#LifeProduct> ;
+    hub:basis "declared" ;
+    hub:joinOn "life_policy_contract_product = life_product.life_product_product_id" ;
+    hub:name "is_based_on_product" .
+
+vg:life_policy_contract.is_issued_by_carrier a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_issued_by_carrier" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifePolicy> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Carrier> ;
+    hub:basis "declared" ;
+    hub:joinOn "life_policy_contract_issuing_carrier = carrier.carrier_carrier_id" ;
+    hub:name "is_issued_by_carrier" .
+
+vg:life_policy_contract.is_issued_in a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_issued_in" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifePolicy> ;
+    rdfs:range <https://example.org/ontology/life-insurance#StateTerritory> ;
+    hub:basis "declared" ;
+    hub:joinOn "life_policy_contract_issue_state = state_or_territory.state_or_territory_state_or_territory_code" ;
+    hub:name "is_issued_in" .
+
+vg:life_policy_contract.is_written_by_producer a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_written_by_producer" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifePolicy> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Producer> ;
+    hub:basis "declared" ;
+    hub:joinOn "life_policy_contract_writing_producer = producer_agent.producer_agent_producer_id" ;
+    hub:name "is_written_by_producer" .
+
+vg:life_policy_contract.life_policy_contract_policy_number a owl:DatatypeProperty ;
+    rdfs:label "life_policy_contract_policy_number" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifePolicy> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_life_policy__policy_number> ;
+    hub:name "life_policy_contract_policy_number" .
+
+vg:life_policy_contract.originates_from_application a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "originates_from_application" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifePolicy> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Application> ;
+    hub:basis "declared" ;
+    hub:joinOn "life_policy_contract_originating_application = application.application_application_id" ;
+    hub:name "originates_from_application" .
+
+vg:life_policy_contract.uses_policy_currency a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "uses_policy_currency" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifePolicy> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Currency> ;
+    hub:basis "declared" ;
+    hub:joinOn "life_policy_contract_policy_currency = currency.currency_currency_code" ;
+    hub:name "uses_policy_currency" .
+
+vg:life_product.belongs_to_product_category a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "belongs_to_product_category" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifeProduct> ;
+    rdfs:range <https://example.org/ontology/life-insurance#ProductCategory> ;
+    hub:basis "declared" ;
+    hub:joinOn "life_product_product_category = product_category.product_category_category_id" ;
+    hub:name "belongs_to_product_category" .
+
+vg:life_product.life_product_product_id a owl:DatatypeProperty ;
+    rdfs:label "life_product_product_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifeProduct> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_life_product__product_id> ;
+    hub:name "life_product_product_id" .
+
+vg:life_product.uses_product_currency a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "uses_product_currency" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LifeProduct> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Currency> ;
+    hub:basis "declared" ;
+    hub:joinOn "life_product_currency_of_minimum_face_amount = currency.currency_currency_code" ;
+    hub:name "uses_product_currency" .
+
+vg:loss_cause.loss_cause_cause_code a owl:DatatypeProperty ;
+    rdfs:label "loss_cause_cause_code" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#LossCause> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_loss_cause__cause_code> ;
+    hub:name "loss_cause_cause_code" .
+
+vg:medical_evidence.medical_evidence_evidence_id a owl:DatatypeProperty ;
+    rdfs:label "medical_evidence_evidence_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#MedicalEvidence> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_medical_evidence__evidence_id> ;
+    hub:name "medical_evidence_evidence_id" .
+
+vg:medical_evidence.supports_underwriting_case a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "supports_underwriting_case" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#MedicalEvidence> ;
+    rdfs:range <https://example.org/ontology/life-insurance#UnderwritingCase> ;
+    hub:basis "declared" ;
+    hub:joinOn "medical_evidence_underwriting_case = underwriting_case.underwriting_case_underwriting_case_id" ;
+    hub:name "supports_underwriting_case" .
+
+vg:occupation.occupation_occupation_code a owl:DatatypeProperty ;
+    rdfs:label "occupation_occupation_code" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Occupation> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_occupation__occupation_code> ;
+    hub:name "occupation_occupation_code" .
+
+vg:organization.has_organization_party_identity a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has_organization_party_identity" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Organization> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Party> ;
+    hub:basis "declared" ;
+    hub:joinOn "organization_party_id = party.party_party_id" ;
+    hub:name "has_organization_party_identity" .
+
+vg:organization.organization_party_id a owl:DatatypeProperty ;
+    rdfs:label "organization_party_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Organization> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_organization__party_id> ;
+    hub:name "organization_party_id" .
+
+vg:party.party_party_id a owl:DatatypeProperty ;
+    rdfs:label "party_party_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Party> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_party__party_id> ;
+    hub:name "party_party_id" .
+
+vg:party_role_history.assigns_role_to_party a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "assigns_role_to_party" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PartyRoleHistory> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Party> ;
+    hub:basis "declared" ;
+    hub:joinOn "party_role_history_party_id = party.party_party_id" ;
+    hub:name "assigns_role_to_party" .
+
+vg:party_role_history.party_role_history_role_history_id a owl:DatatypeProperty ;
+    rdfs:label "party_role_history_role_history_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PartyRoleHistory> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_party_role_history__role_history_id> ;
+    hub:name "party_role_history_role_history_id" .
+
+vg:party_role_history.records_role_on_policy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "records_role_on_policy" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PartyRoleHistory> ;
+    rdfs:range <https://example.org/ontology/life-insurance#LifePolicy> ;
+    hub:basis "declared" ;
+    hub:joinOn "party_role_history_policy_number = life_policy_contract.life_policy_contract_policy_number" ;
+    hub:name "records_role_on_policy" .
+
+vg:payment_method.payment_method_method_code a owl:DatatypeProperty ;
+    rdfs:label "payment_method_method_code" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PaymentMethod> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_payment_method__method_code> ;
+    hub:name "payment_method_method_code" .
+
+vg:payor.has_payor_assignment a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has_payor_assignment" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Payor> ;
+    rdfs:range <https://example.org/ontology/life-insurance#PartyRoleHistory> ;
+    hub:basis "declared" ;
+    hub:joinOn "payor_policy_role_assignment = party_role_history.party_role_history_role_history_id" ;
+    hub:name "has_payor_assignment" .
+
+vg:payor.has_payor_relationship_to_owner a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has_payor_relationship_to_owner" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Payor> ;
+    rdfs:range <https://example.org/ontology/life-insurance#RelationshipType> ;
+    hub:basis "declared" ;
+    hub:joinOn "payor_relationship_to_owner = relationship_type.relationship_type_relationship_code" ;
+    hub:name "has_payor_relationship_to_owner" .
+
+vg:payor.is_held_by_payor_party a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_held_by_payor_party" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Payor> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Party> ;
+    hub:basis "declared" ;
+    hub:joinOn "payor_payor_party = party.party_party_id" ;
+    hub:name "is_held_by_payor_party" .
+
+vg:payor.payor_payor_id a owl:DatatypeProperty ;
+    rdfs:label "payor_payor_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Payor> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_payor__payor_id> ;
+    hub:name "payor_payor_id" .
+
+vg:payor.prefers_payment_method a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "prefers_payment_method" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Payor> ;
+    rdfs:range <https://example.org/ontology/life-insurance#PaymentMethod> ;
+    hub:basis "declared" ;
+    hub:joinOn "payor_payment_method = payment_method.payment_method_method_code" ;
+    hub:name "prefers_payment_method" .
+
+vg:person.belongs_to_household a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "belongs_to_household" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Person> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Household> ;
+    hub:basis "declared" ;
+    hub:joinOn "person_household_id = household.household_household_id" ;
+    hub:name "belongs_to_household" .
+
+vg:person.has_person_party_identity a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has_person_party_identity" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Person> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Party> ;
+    hub:basis "declared" ;
+    hub:joinOn "person_person_id = party.party_party_id" ;
+    hub:name "has_person_party_identity" .
+
+vg:person.person_person_id a owl:DatatypeProperty ;
+    rdfs:label "person_person_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Person> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_person__person_id> ;
+    hub:name "person_person_id" .
+
+vg:policy_loan.borrows_against_policy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "borrows_against_policy" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyLoan> ;
+    rdfs:range <https://example.org/ontology/life-insurance#LifePolicy> ;
+    hub:basis "declared" ;
+    hub:joinOn "policy_loan_policy_number = life_policy_contract.life_policy_contract_policy_number" ;
+    hub:name "borrows_against_policy" .
+
+vg:policy_loan.is_denominated_in a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_denominated_in" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyLoan> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Currency> ;
+    hub:basis "declared" ;
+    hub:joinOn "policy_loan_currency = currency.currency_currency_code" ;
+    hub:name "is_denominated_in" .
+
+vg:policy_loan.policy_loan_loan_id a owl:DatatypeProperty ;
+    rdfs:label "policy_loan_loan_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyLoan> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_loan__loan_id> ;
+    hub:name "policy_loan_loan_id" .
+
+vg:policy_owner.has_owner_relationship_to_insured a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has_owner_relationship_to_insured" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyOwner> ;
+    rdfs:range <https://example.org/ontology/life-insurance#RelationshipType> ;
+    hub:basis "declared" ;
+    hub:joinOn "policy_owner_relationship_to_insured = relationship_type.relationship_type_relationship_code" ;
+    hub:name "has_owner_relationship_to_insured" .
+
+vg:policy_owner.has_ownership_assignment a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has_ownership_assignment" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyOwner> ;
+    rdfs:range <https://example.org/ontology/life-insurance#PartyRoleHistory> ;
+    hub:basis "declared" ;
+    hub:joinOn "policy_owner_policy_role_assignment = party_role_history.party_role_history_role_history_id" ;
+    hub:name "has_ownership_assignment" .
+
+vg:policy_owner.is_held_by_owner_party a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_held_by_owner_party" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyOwner> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Party> ;
+    hub:basis "declared" ;
+    hub:joinOn "policy_owner_owner_party = party.party_party_id" ;
+    hub:name "is_held_by_owner_party" .
+
+vg:policy_owner.policy_owner_owner_id a owl:DatatypeProperty ;
+    rdfs:label "policy_owner_owner_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyOwner> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_owner__owner_id> ;
+    hub:name "policy_owner_owner_id" .
+
+vg:policy_status_history.policy_status_history_status_history_id a owl:DatatypeProperty ;
+    rdfs:label "policy_status_history_status_history_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyStatusHistory> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_status_history__status_history_id> ;
+    hub:name "policy_status_history_status_history_id" .
+
+vg:policy_status_history.records_status_of_policy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "records_status_of_policy" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyStatusHistory> ;
+    rdfs:range <https://example.org/ontology/life-insurance#LifePolicy> ;
+    hub:basis "declared" ;
+    hub:joinOn "policy_status_history_policy_number = life_policy_contract.life_policy_contract_policy_number" ;
+    hub:name "records_status_of_policy" .
+
+vg:policy_transaction.changes_policy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "changes_policy" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyTransaction> ;
+    rdfs:range <https://example.org/ontology/life-insurance#LifePolicy> ;
+    hub:basis "declared" ;
+    hub:joinOn "policy_transaction_policy_number = life_policy_contract.life_policy_contract_policy_number" ;
+    hub:name "changes_policy" .
+
+vg:policy_transaction.is_denominated_in a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_denominated_in" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyTransaction> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Currency> ;
+    hub:basis "declared" ;
+    hub:joinOn "policy_transaction_currency = currency.currency_currency_code" ;
+    hub:name "is_denominated_in" .
+
+vg:policy_transaction.policy_transaction_transaction_id a owl:DatatypeProperty ;
+    rdfs:label "policy_transaction_transaction_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PolicyTransaction> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_policy_transaction__transaction_id> ;
+    hub:name "policy_transaction_transaction_id" .
+
+vg:premium.is_denominated_in a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_denominated_in" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Premium> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Currency> ;
+    hub:basis "declared" ;
+    hub:joinOn "premium_currency = currency.currency_currency_code" ;
+    hub:name "is_denominated_in" .
+
+vg:premium.is_due_under_policy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_due_under_policy" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Premium> ;
+    rdfs:range <https://example.org/ontology/life-insurance#LifePolicy> ;
+    hub:basis "declared" ;
+    hub:joinOn "premium_policy_number = life_policy_contract.life_policy_contract_policy_number" ;
+    hub:name "is_due_under_policy" .
+
+vg:premium.premium_premium_id a owl:DatatypeProperty ;
+    rdfs:label "premium_premium_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Premium> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_premium__premium_id> ;
+    hub:name "premium_premium_id" .
+
+vg:premium_payment.is_applied_to_premium a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_applied_to_premium" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PremiumPayment> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Premium> ;
+    hub:basis "declared" ;
+    hub:joinOn "premium_payment_premium_id = premium.premium_premium_id" ;
+    hub:name "is_applied_to_premium" .
+
+vg:premium_payment.is_collected_for_policy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_collected_for_policy" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PremiumPayment> ;
+    rdfs:range <https://example.org/ontology/life-insurance#LifePolicy> ;
+    hub:basis "declared" ;
+    hub:joinOn "premium_payment_policy_number = life_policy_contract.life_policy_contract_policy_number" ;
+    hub:name "is_collected_for_policy" .
+
+vg:premium_payment.is_denominated_in a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_denominated_in" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PremiumPayment> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Currency> ;
+    hub:basis "declared" ;
+    hub:joinOn "premium_payment_currency = currency.currency_currency_code" ;
+    hub:name "is_denominated_in" .
+
+vg:premium_payment.is_made_by_payor a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_made_by_payor" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PremiumPayment> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Payor> ;
+    hub:basis "declared" ;
+    hub:joinOn "premium_payment_payor_id = payor.payor_payor_id" ;
+    hub:name "is_made_by_payor" .
+
+vg:premium_payment.premium_payment_payment_id a owl:DatatypeProperty ;
+    rdfs:label "premium_payment_payment_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PremiumPayment> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_premium_payment__payment_id> ;
+    hub:name "premium_payment_payment_id" .
+
+vg:premium_payment.uses_payment_method a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "uses_payment_method" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#PremiumPayment> ;
+    rdfs:range <https://example.org/ontology/life-insurance#PaymentMethod> ;
+    hub:basis "declared" ;
+    hub:joinOn "premium_payment_payment_method = payment_method.payment_method_method_code" ;
+    hub:name "uses_payment_method" .
+
+vg:producer_agent.is_licensed_in a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_licensed_in" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Producer> ;
+    rdfs:range <https://example.org/ontology/life-insurance#StateTerritory> ;
+    hub:basis "declared" ;
+    hub:joinOn "producer_agent_license_state = state_or_territory.state_or_territory_state_or_territory_code" ;
+    hub:name "is_licensed_in" .
+
+vg:producer_agent.producer_agent_producer_id a owl:DatatypeProperty ;
+    rdfs:label "producer_agent_producer_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Producer> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_producer__producer_id> ;
+    hub:name "producer_agent_producer_id" .
+
+vg:producer_agent.represents_producer_party a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "represents_producer_party" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Producer> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Party> ;
+    hub:basis "declared" ;
+    hub:joinOn "producer_agent_producer_party_id = party.party_party_id" ;
+    hub:name "represents_producer_party" .
+
+vg:producer_agent.works_for_agency a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "works_for_agency" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Producer> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Agency> ;
+    hub:basis "declared" ;
+    hub:joinOn "producer_agent_agency_id = agency.agency_agency_id" ;
+    hub:name "works_for_agency" .
+
+vg:product_category.product_category_category_id a owl:DatatypeProperty ;
+    rdfs:label "product_category_category_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#ProductCategory> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_product_category__category_id> ;
+    hub:name "product_category_category_id" .
+
+vg:product_state_availability.available_in_jurisdiction a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "available_in_jurisdiction" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#ProductStateAvailability> ;
+    rdfs:range <https://example.org/ontology/life-insurance#StateTerritory> ;
+    hub:basis "declared" ;
+    hub:joinOn "product_state_availability_state_or_territory = state_or_territory.state_or_territory_state_or_territory_code" ;
+    hub:name "available_in_jurisdiction" .
+
+vg:product_state_availability.identifies_available_product a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "identifies_available_product" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#ProductStateAvailability> ;
+    rdfs:range <https://example.org/ontology/life-insurance#LifeProduct> ;
+    hub:basis "declared" ;
+    hub:joinOn "product_state_availability_available_product = life_product.life_product_product_id" ;
+    hub:name "identifies_available_product" .
+
+vg:product_state_availability.product_state_availability_product_state_availability_id a owl:DatatypeProperty ;
+    rdfs:label "product_state_availability_product_state_availability_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#ProductStateAvailability> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_product_state_availability__product_state_availability_id> ;
+    hub:name "product_state_availability_product_state_availability_id" .
+
+vg:receipt.acknowledges_premium_payment a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "acknowledges_premium_payment" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Receipt> ;
+    rdfs:range <https://example.org/ontology/life-insurance#PremiumPayment> ;
+    hub:basis "declared" ;
+    hub:joinOn "receipt_premium_payment_id = premium_payment.premium_payment_payment_id" ;
+    hub:name "acknowledges_premium_payment" .
+
+vg:receipt.is_denominated_in a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_denominated_in" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Receipt> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Currency> ;
+    hub:basis "declared" ;
+    hub:joinOn "receipt_currency = currency.currency_currency_code" ;
+    hub:name "is_denominated_in" .
+
+vg:receipt.is_issued_through_channel a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_issued_through_channel" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Receipt> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Channel> ;
+    hub:basis "declared" ;
+    hub:joinOn "receipt_channel = channel.channel_channel_code" ;
+    hub:name "is_issued_through_channel" .
+
+vg:receipt.receipt_receipt_id a owl:DatatypeProperty ;
+    rdfs:label "receipt_receipt_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Receipt> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_receipt__receipt_id> ;
+    hub:name "receipt_receipt_id" .
+
+vg:relationship_type.relationship_type_relationship_code a owl:DatatypeProperty ;
+    rdfs:label "relationship_type_relationship_code" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#RelationshipType> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_relationship_type__relationship_code> ;
+    hub:name "relationship_type_relationship_code" .
+
+vg:rider.amends_policy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "amends_policy" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Rider> ;
+    rdfs:range <https://example.org/ontology/life-insurance#LifePolicy> ;
+    hub:basis "declared" ;
+    hub:joinOn "rider_policy_number = life_policy_contract.life_policy_contract_policy_number" ;
+    hub:name "amends_policy" .
+
+vg:rider.rider_rider_id a owl:DatatypeProperty ;
+    rdfs:label "rider_rider_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Rider> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_rider__rider_id> ;
+    hub:name "rider_rider_id" .
+
+vg:risk_class.risk_class_risk_class_id a owl:DatatypeProperty ;
+    rdfs:label "risk_class_risk_class_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#RiskClass> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_risk_class__risk_class_id> ;
+    hub:name "risk_class_risk_class_id" .
+
+vg:state_or_territory.state_or_territory_state_or_territory_code a owl:DatatypeProperty ;
+    rdfs:label "state_or_territory_state_or_territory_code" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#StateTerritory> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_state_territory__state_code> ;
+    hub:name "state_or_territory_state_or_territory_code" .
+
+vg:surrender.is_denominated_in a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_denominated_in" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Surrender> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Currency> ;
+    hub:basis "declared" ;
+    hub:joinOn "surrender_currency = currency.currency_currency_code" ;
+    hub:name "is_denominated_in" .
+
+vg:surrender.surrender_surrender_id a owl:DatatypeProperty ;
+    rdfs:label "surrender_surrender_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Surrender> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_surrender__surrender_id> ;
+    hub:name "surrender_surrender_id" .
+
+vg:surrender.surrenders_policy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "surrenders_policy" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#Surrender> ;
+    rdfs:range <https://example.org/ontology/life-insurance#LifePolicy> ;
+    hub:basis "declared" ;
+    hub:joinOn "surrender_policy_number = life_policy_contract.life_policy_contract_policy_number" ;
+    hub:name "surrenders_policy" .
+
+vg:underwriting_case.assesses_application a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "assesses_application" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#UnderwritingCase> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Application> ;
+    hub:basis "declared" ;
+    hub:joinOn "underwriting_case_application = application.application_application_id" ;
+    hub:name "assesses_application" .
+
+vg:underwriting_case.assesses_insured_life a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "assesses_insured_life" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#UnderwritingCase> ;
+    rdfs:range <https://example.org/ontology/life-insurance#InsuredLife> ;
+    hub:basis "declared" ;
+    hub:joinOn "underwriting_case_insured = insured_life.insured_life_insured_id" ;
+    hub:name "assesses_insured_life" .
+
+vg:underwriting_case.assigns_risk_class a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "assigns_risk_class" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#UnderwritingCase> ;
+    rdfs:range <https://example.org/ontology/life-insurance#RiskClass> ;
+    hub:basis "declared" ;
+    hub:joinOn "underwriting_case_risk_class = risk_class.risk_class_risk_class_id" ;
+    hub:name "assigns_risk_class" .
+
+vg:underwriting_case.is_assigned_to_underwriter a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is_assigned_to_underwriter" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#UnderwritingCase> ;
+    rdfs:range <https://example.org/ontology/life-insurance#Person> ;
+    hub:basis "declared" ;
+    hub:joinOn "underwriting_case_underwriter = person.person_person_id" ;
+    hub:name "is_assigned_to_underwriter" .
+
+vg:underwriting_case.records_underwriting_decision a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "records_underwriting_decision" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#UnderwritingCase> ;
+    rdfs:range <https://example.org/ontology/life-insurance#UwDecision> ;
+    hub:basis "declared" ;
+    hub:joinOn "underwriting_case_decision = underwriting_decision.underwriting_decision_decision_code" ;
+    hub:name "records_underwriting_decision" .
+
+vg:underwriting_case.underwriting_case_underwriting_case_id a owl:DatatypeProperty ;
+    rdfs:label "underwriting_case_underwriting_case_id" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#UnderwritingCase> ;
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_underwriting_case__uw_case_id> ;
+    hub:name "underwriting_case_underwriting_case_id" .
+
+vg:underwriting_decision.underwriting_decision_decision_code a owl:DatatypeProperty ;
+    rdfs:label "underwriting_decision_decision_code" ;
+    rdfs:domain <https://example.org/ontology/life-insurance#UwDecision> ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty <https://example.org/ontology/life-insurance#attr_uw_decision__decision_code> ;
+    hub:name "underwriting_decision_decision_code" .
+
+<https://example.org/ontology/life-insurance#LossCause> a owl:Class ;
+    rdfs:label "Loss cause" ;
+    rdfs:comment "Reference vocabulary for insured-event causes." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:loss_cause.loss_cause_cause_code ) ;
+    hub:name "loss_cause" ;
+    hub:subjectArea "Reference Entities" .
+
+<https://example.org/ontology/life-insurance#Occupation> a owl:Class ;
+    rdfs:label "Occupation" ;
+    rdfs:comment "An occupation classification with description and risk category." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:occupation.occupation_occupation_code ) ;
+    hub:name "occupation" ;
+    hub:subjectArea "Reference Entities" .
+
+<https://example.org/ontology/life-insurance#UwDecision> a owl:Class ;
+    rdfs:label "Underwriting decision" ;
+    rdfs:comment "Reference vocabulary for underwriting decisions." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:underwriting_decision.underwriting_decision_decision_code ) ;
+    hub:name "underwriting_decision" ;
+    hub:subjectArea "Reference Entities" .
+
+<https://example.org/ontology/life-insurance#Channel> a owl:Class ;
+    rdfs:label "Channel" ;
+    rdfs:comment "A channel through which an application is made or a receipt is issued." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:channel.channel_channel_code ) ;
+    hub:name "channel" ;
+    hub:subjectArea "Reference Entities" .
+
+<https://example.org/ontology/life-insurance#Organization> a owl:Class ;
+    rdfs:label "Organization" ;
+    rdfs:comment "A non-person party, including an agency, carrier, corporate owner or beneficiary." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    rdfs:subClassOf <https://example.org/ontology/life-insurance#Party> ;
+    owl:hasKey ( vg:organization.organization_party_id ) ;
+    hub:name "organization" ;
+    hub:subjectArea "Parties & Organizations" .
+
+<https://example.org/ontology/life-insurance#ProductCategory> a owl:Class ;
+    rdfs:label "Product category" ;
+    rdfs:comment "Classification of an insurance product into a category and line of business." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:product_category.product_category_category_id ) ;
+    hub:name "product_category" ;
+    hub:subjectArea "Reference Entities" .
+
+<https://example.org/ontology/life-insurance#ProductStateAvailability> a owl:Class ;
+    rdfs:label "Product state availability" ;
+    rdfs:comment "Availability of a life product in one state or territory." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:product_state_availability.product_state_availability_product_state_availability_id ) ;
+    hub:name "product_state_availability" ;
+    hub:subjectArea "Policy & Coverage" .
+
+<https://example.org/ontology/life-insurance#PaymentMethod> a owl:Class ;
+    rdfs:label "Payment method" ;
+    rdfs:comment "Reference vocabulary for collection and disbursement methods." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:payment_method.payment_method_method_code ) ;
+    hub:name "payment_method" ;
+    hub:subjectArea "Reference Entities" .
+
+<https://example.org/ontology/life-insurance#Household> a owl:Class ;
+    rdfs:label "Household" ;
+    rdfs:comment "A grouping of people sharing a household record." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:household.household_household_id ) ;
+    hub:name "household" ;
+    hub:subjectArea "Parties & Organizations" .
+
+<https://example.org/ontology/life-insurance#PolicyStatusHistory> a owl:Class ;
+    rdfs:label "Policy status history" ;
+    rdfs:comment "A status effective on a policy at a recorded point in time." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:policy_status_history.policy_status_history_status_history_id ) ;
+    hub:name "policy_status_history" ;
+    hub:subjectArea "Policy Servicing" .
+
+<https://example.org/ontology/life-insurance#RelationshipType> a owl:Class ;
+    rdfs:label "Relationship type" ;
+    rdfs:comment "Reference code for a relationship between two parties." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:relationship_type.relationship_type_relationship_code ) ;
+    hub:name "relationship_type" ;
+    hub:subjectArea "Reference Entities" .
+
+<https://example.org/ontology/life-insurance#RiskClass> a owl:Class ;
+    rdfs:label "Risk class" ;
+    rdfs:comment "An underwriting risk category and its rating characteristics." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:risk_class.risk_class_risk_class_id ) ;
+    hub:name "risk_class" ;
+    hub:subjectArea "Underwriting" .
+
+<https://example.org/ontology/life-insurance#StateTerritory> a owl:Class ;
+    rdfs:label "State or territory" ;
+    rdfs:comment "A state or territory code together with its country and region." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:state_or_territory.state_or_territory_state_or_territory_code ) ;
+    hub:name "state_or_territory" ;
+    hub:subjectArea "Reference Entities" .
+
+<https://example.org/ontology/life-insurance#Coverage> a owl:Class ;
+    rdfs:label "Coverage" ;
+    rdfs:comment "A base or additional component of coverage under a particular life policy." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:coverage.coverage_coverage_id ) ;
+    hub:name "coverage" ;
+    hub:subjectArea "Policy & Coverage" .
+
+<https://example.org/ontology/life-insurance#Rider> a owl:Class ;
+    rdfs:label "Rider" ;
+    rdfs:comment "A supplementary provision attached to a life policy." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:rider.rider_rider_id ) ;
+    hub:name "rider" ;
+    hub:subjectArea "Policy & Coverage" .
+
+<https://example.org/ontology/life-insurance#Beneficiary> a owl:Class ;
+    rdfs:label "Beneficiary" ;
+    rdfs:comment "A policy designation naming a party and an allocation of benefits." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:beneficiary.beneficiary_beneficiary_id ) ;
+    hub:name "beneficiary" ;
+    hub:subjectArea "Policy & Coverage" .
+
+<https://example.org/ontology/life-insurance#InsuredEvent> a owl:Class ;
+    rdfs:label "Insured event" ;
+    rdfs:comment "An occurrence involving an insured life that may give rise to a claim." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:insured_event.insured_event_event_id ) ;
+    hub:name "insured_event" ;
+    hub:subjectArea "Claims & Benefits" .
+
+<https://example.org/ontology/life-insurance#MedicalEvidence> a owl:Class ;
+    rdfs:label "Medical evidence" ;
+    rdfs:comment "An examination, test or other evidence used in an underwriting case." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:medical_evidence.medical_evidence_evidence_id ) ;
+    hub:name "medical_evidence" ;
+    hub:subjectArea "Underwriting" .
+
+<https://example.org/ontology/life-insurance#PolicyTransaction> a owl:Class ;
+    rdfs:label "Policy transaction" ;
+    rdfs:comment "A recorded change, update, or other servicing activity on a policy." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:policy_transaction.policy_transaction_transaction_id ) ;
+    hub:name "policy_transaction" ;
+    hub:subjectArea "Policy Servicing" .
+
+<https://example.org/ontology/life-insurance#Carrier> a owl:Class ;
+    rdfs:label "Carrier" ;
+    rdfs:comment "An issuing insurance organization that underwrites policies." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:carrier.carrier_carrier_id ) ;
+    hub:name "carrier" ;
+    hub:subjectArea "Parties & Organizations" .
+
+<https://example.org/ontology/life-insurance#CashValue> a owl:Class ;
+    rdfs:label "Cash value" ;
+    rdfs:comment "Date-specific valuation of the account and surrender values associated with a policy." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:cash_value.cash_value_cash_value_id ) ;
+    hub:name "cash_value" ;
+    hub:subjectArea "Policy Servicing" .
+
+<https://example.org/ontology/life-insurance#Claimant> a owl:Class ;
+    rdfs:label "Claimant" ;
+    rdfs:comment "A party acting in a claimant role on one claim." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:claimant.claimant_claimant_id ) ;
+    hub:name "claimant" ;
+    hub:subjectArea "Claims & Benefits" .
+
+<https://example.org/ontology/life-insurance#PartyRoleHistory> a owl:Class ;
+    rdfs:label "Party role history" ;
+    rdfs:comment "An effective-dated assignment of one party to a role on a policy." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:party_role_history.party_role_history_role_history_id ) ;
+    hub:name "party_role_history" ;
+    hub:subjectArea "Policy Servicing" .
+
+<https://example.org/ontology/life-insurance#PolicyLoan> a owl:Class ;
+    rdfs:label "Policy loan" ;
+    rdfs:comment "Loan recorded against a life insurance policy." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:policy_loan.policy_loan_loan_id ) ;
+    hub:name "policy_loan" ;
+    hub:subjectArea "Policy Servicing" .
+
+<https://example.org/ontology/life-insurance#Receipt> a owl:Class ;
+    rdfs:label "Receipt" ;
+    rdfs:comment "Receipt issued for a premium collection." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:receipt.receipt_receipt_id ) ;
+    hub:name "receipt" ;
+    hub:subjectArea "Premium & Payments" .
+
+<https://example.org/ontology/life-insurance#Surrender> a owl:Class ;
+    rdfs:label "Surrender" ;
+    rdfs:comment "Policy surrender request with its charges and net proceeds." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:surrender.surrender_surrender_id ) ;
+    hub:name "surrender" ;
+    hub:subjectArea "Policy Servicing" .
+
+<https://example.org/ontology/life-insurance#Payor> a owl:Class ;
+    rdfs:label "Payor" ;
+    rdfs:comment "A party in the role of funding policy premiums." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:payor.payor_payor_id ) ;
+    hub:name "payor" ;
+    hub:subjectArea "Parties & Organizations" .
+
+<https://example.org/ontology/life-insurance#PolicyOwner> a owl:Class ;
+    rdfs:label "Policy owner" ;
+    rdfs:comment "An ownership role held by a party, including its interest and effective dates." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:policy_owner.policy_owner_owner_id ) ;
+    hub:name "policy_owner" ;
+    hub:subjectArea "Parties & Organizations" .
+
+<https://example.org/ontology/life-insurance#Premium> a owl:Class ;
+    rdfs:label "Premium" ;
+    rdfs:comment "Premium amount scheduled or due under a life policy." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:premium.premium_premium_id ) ;
+    hub:name "premium" ;
+    hub:subjectArea "Premium & Payments" .
+
+<https://example.org/ontology/life-insurance#Agency> a owl:Class ;
+    rdfs:label "Agency" ;
+    rdfs:comment "An organization that distributes insurance through producers." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:agency.agency_agency_id ) ;
+    hub:name "agency" ;
+    hub:subjectArea "Parties & Organizations" .
+
+<https://example.org/ontology/life-insurance#Benefit> a owl:Class ;
+    rdfs:label "Benefit" ;
+    rdfs:comment "Coverage-linked benefit arising from a claim, with its gross amount, eligibility, and limits." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:benefit.benefit_benefit_id ) ;
+    hub:name "benefit" ;
+    hub:subjectArea "Claims & Benefits" .
+
+<https://example.org/ontology/life-insurance#Application> a owl:Class ;
+    rdfs:label "Application" ;
+    rdfs:comment "A request from an applicant for a proposed life insurance product." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:application.application_application_id ) ;
+    hub:name "application" ;
+    hub:subjectArea "Underwriting" .
+
+<https://example.org/ontology/life-insurance#Currency> a owl:Class ;
+    rdfs:label "Currency" ;
+    rdfs:comment "Currency code used to interpret recorded monetary amounts." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:currency.currency_currency_code ) ;
+    hub:name "currency" ;
+    hub:subjectArea "Reference Entities" .
+
+<https://example.org/ontology/life-insurance#LifeProduct> a owl:Class ;
+    rdfs:label "Life product" ;
+    rdfs:comment "An offered life insurance product that provides the basis for a policy." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:life_product.life_product_product_id ) ;
+    hub:name "life_product" ;
+    hub:subjectArea "Policy & Coverage" .
+
+<https://example.org/ontology/life-insurance#Party> a owl:Class ;
+    rdfs:label "Party" ;
+    rdfs:comment "A person or organization that can hold a life insurance role." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:party.party_party_id ) ;
+    hub:name "party" ;
+    hub:subjectArea "Parties & Organizations" .
+
+<https://example.org/ontology/life-insurance#Producer> a owl:Class ;
+    rdfs:label "Producer agent" ;
+    rdfs:comment "A licensed distribution party that writes or services insurance business." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:producer_agent.producer_agent_producer_id ) ;
+    hub:name "producer_agent" ;
+    hub:subjectArea "Parties & Organizations" .
+
+<https://example.org/ontology/life-insurance#UnderwritingCase> a owl:Class ;
+    rdfs:label "Underwriting case" ;
+    rdfs:comment "Assessment of an insured life on an application, including the decision and risk classification." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:underwriting_case.underwriting_case_underwriting_case_id ) ;
+    hub:name "underwriting_case" ;
+    hub:subjectArea "Underwriting" .
+
+<https://example.org/ontology/life-insurance#BenefitPayment> a owl:Class ;
+    rdfs:label "Benefit payment" ;
+    rdfs:comment "Disbursement of a claim benefit to a payee, with gross, withheld, and net amounts." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:benefit_payment.benefit_payment_benefit_payment_id ) ;
+    hub:name "benefit_payment" ;
+    hub:subjectArea "Claims & Benefits" .
+
+<https://example.org/ontology/life-insurance#Claim> a owl:Class ;
+    rdfs:label "Claim" ;
+    rdfs:comment "A request for benefits under a policy arising from an insured event." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:claim.claim_claim_id ) ;
+    hub:name "claim" ;
+    hub:subjectArea "Claims & Benefits" .
+
+<https://example.org/ontology/life-insurance#InsuredLife> a owl:Class ;
+    rdfs:label "Insured life" ;
+    rdfs:comment "The insured-life role for a person whose life is covered or proposed for coverage." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:insured_life.insured_life_insured_id ) ;
+    hub:name "insured_life" ;
+    hub:subjectArea "Parties & Organizations" .
+
+<https://example.org/ontology/life-insurance#Person> a owl:Class ;
+    rdfs:label "Person" ;
+    rdfs:comment "An individual who may participate in one or more insurance roles." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    rdfs:subClassOf <https://example.org/ontology/life-insurance#Party> ;
+    owl:hasKey ( vg:person.person_person_id ) ;
+    hub:name "person" ;
+    hub:subjectArea "Parties & Organizations" .
+
+<https://example.org/ontology/life-insurance#PremiumPayment> a owl:Class ;
+    rdfs:label "Premium payment" ;
+    rdfs:comment "A recorded premium collection transaction, including adjustments as classified by its transaction type." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:premium_payment.premium_payment_payment_id ) ;
+    hub:name "premium_payment" ;
+    hub:subjectArea "Premium & Payments" .
+
+<https://example.org/ontology/life-insurance#LifePolicy> a owl:Class ;
+    rdfs:label "Life policy contract" ;
+    rdfs:comment "An issued life insurance contract for a product and its primary policy parties." ;
+    rdfs:isDefinedBy <https://context-hub.local/vg/life_insurance> ;
+    owl:hasKey ( vg:life_policy_contract.life_policy_contract_policy_number ) ;
+    hub:name "life_policy_contract" ;
+    hub:subjectArea "Policy & Coverage" .
+
+<https://context-hub.local/vg/life_insurance> a owl:Ontology ;
+    rdfs:label "Life insurance" ;
+    rdfs:comment "Imported from OWL" ;
+    hub:name "life_insurance" .
+

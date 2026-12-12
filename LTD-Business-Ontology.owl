@@ -1,0 +1,2569 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" xmlns:ltd="https://example.org/ontology/ltd#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:dcterms="http://purl.org/dc/terms/">
+  <owl:Ontology rdf:about="https://example.org/ontology/ltd">
+    <rdfs:label>Long-Term Disability Insurance</rdfs:label>
+    <rdfs:comment>Business ontology transcribed from the supplied LTD diagram. The named relationships describe concepts. Source identifiers are modeled as data attributes. Domain and range describe the endpoints of a relationship. The diagram supplies no implementation-specific database schema or metric formulas.</rdfs:comment>
+  </owl:Ontology>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/ltd#subjectArea">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+    <rdfs:label>Subject area</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/ltd#evidenceBasis">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+    <rdfs:label>Relationship evidence</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/ltd#sourceFieldRole">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+    <rdfs:label>Source field role</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#Employer">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Employer / Policyholder</rdfs:label>
+    <ltd:subjectArea>Parties &amp; Organizations</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#Broker">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Broker / Consultant</rdfs:label>
+    <ltd:subjectArea>Parties &amp; Organizations</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#Carrier">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Insurer / Carrier</rdfs:label>
+    <ltd:subjectArea>Parties &amp; Organizations</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#GroupAdministrator">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Group Administrator / TPA</rdfs:label>
+    <ltd:subjectArea>Parties &amp; Organizations</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#GroupPolicy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>LTD Policy / Contract (Group)</rdfs:label>
+    <ltd:subjectArea>Parties &amp; Organizations</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#Member">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Employee / Member</rdfs:label>
+    <ltd:subjectArea>Parties &amp; Organizations</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#SpousePartner">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Spouse / Partner</rdfs:label>
+    <ltd:subjectArea>Parties &amp; Organizations</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#ChildDependent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Child / Dependent</rdfs:label>
+    <ltd:subjectArea>Parties &amp; Organizations</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#OtherDependent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Other Dependent</rdfs:label>
+    <ltd:subjectArea>Parties &amp; Organizations</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#Eligibility">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Eligibility</rdfs:label>
+    <ltd:subjectArea>Eligibility &amp; Enrollment</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#Enrollment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Enrollment</rdfs:label>
+    <ltd:subjectArea>Eligibility &amp; Enrollment</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#LifeEvent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Life Event</rdfs:label>
+    <ltd:subjectArea>Eligibility &amp; Enrollment</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#BenefitPlan">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>LTD Plan / Benefit Plan</rdfs:label>
+    <ltd:subjectArea>LTD Plan &amp; Benefit Design</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#BenefitSchedule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Benefit Schedule</rdfs:label>
+    <ltd:subjectArea>LTD Plan &amp; Benefit Design</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#BenefitCategory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Benefit Category</rdfs:label>
+    <ltd:subjectArea>LTD Plan &amp; Benefit Design</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#OwnOccupationBenefit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Own Occupation Benefit</rdfs:label>
+    <ltd:subjectArea>LTD Plan &amp; Benefit Design</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#AnyOccupationBenefit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Any Occupation Benefit</rdfs:label>
+    <ltd:subjectArea>LTD Plan &amp; Benefit Design</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#ResidualDisabilityBenefit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Residual / Partial Disability</rdfs:label>
+    <ltd:subjectArea>LTD Plan &amp; Benefit Design</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#RecurrentDisabilityBenefit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Recurrent Disability</rdfs:label>
+    <ltd:subjectArea>LTD Plan &amp; Benefit Design</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#OtherPlanFeature">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Other Plan Features</rdfs:label>
+    <ltd:subjectArea>LTD Plan &amp; Benefit Design</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#DisabilityEvent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Disability Event</rdfs:label>
+    <ltd:subjectArea>Disability Event &amp; Claim Process</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#ClaimEvidence">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Medical / Occupational Evidence</rdfs:label>
+    <ltd:subjectArea>Disability Event &amp; Claim Process</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#Claim">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Claim</rdfs:label>
+    <ltd:subjectArea>Disability Event &amp; Claim Process</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#DisabilityAssessment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Disability Assessment</rdfs:label>
+    <ltd:subjectArea>Disability Event &amp; Claim Process</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#ReturnToWork">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Return-to-Work</rdfs:label>
+    <ltd:subjectArea>Disability Event &amp; Claim Process</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#BenefitCalculation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Benefit Calculation</rdfs:label>
+    <ltd:subjectArea>Benefit Calculation &amp; Payment</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#Offset">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Offsets</rdfs:label>
+    <ltd:subjectArea>Benefit Calculation &amp; Payment</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#BenefitPayment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Benefit Payment</rdfs:label>
+    <ltd:subjectArea>Benefit Calculation &amp; Payment</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#PremiumInvoice">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Billing / Premium</rdfs:label>
+    <ltd:subjectArea>Benefit Calculation &amp; Payment</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#Reconciliation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Reconciliation</rdfs:label>
+    <ltd:subjectArea>Benefit Calculation &amp; Payment</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#OccupationCode">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Occupation Code</rdfs:label>
+    <ltd:subjectArea>Reference Data</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#IndustryCode">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Industry Code</rdfs:label>
+    <ltd:subjectArea>Reference Data</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#DisabilityType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Disability Type</rdfs:label>
+    <ltd:subjectArea>Reference Data</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#EliminationPeriodRule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Elimination Period Rule</rdfs:label>
+    <ltd:subjectArea>Reference Data</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#BenefitDefinition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Benefit Definition</rdfs:label>
+    <ltd:subjectArea>Reference Data</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#WaitingPeriodRule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Waiting Period Rule</rdfs:label>
+    <ltd:subjectArea>Reference Data</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#OffsetType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Offset Type</rdfs:label>
+    <ltd:subjectArea>Reference Data</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#PaymentMethod">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Payment Method</rdfs:label>
+    <ltd:subjectArea>Reference Data</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#Currency">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Currency</rdfs:label>
+    <ltd:subjectArea>Reference Data</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#StateJurisdiction">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>State / Jurisdiction</rdfs:label>
+    <ltd:subjectArea>Reference Data</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#ClaimStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Claim Status</rdfs:label>
+    <ltd:subjectArea>Reference Data</ltd:subjectArea>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/ltd#ReturnToWorkType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>RTW Type</rdfs:label>
+    <ltd:subjectArea>Reference Data</ltd:subjectArea>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#Employer_engagesBroker">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>engages broker</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Employer"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#Broker"/>
+    <ltd:evidenceBasis>Association shown by a connector in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#Broker_representsCarrier">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>represents carrier</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Broker"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#Carrier"/>
+    <ltd:evidenceBasis>Association shown by a connector in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#Employer_designatesAdministrator">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>designates group administrator</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Employer"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#GroupAdministrator"/>
+    <ltd:evidenceBasis>Association shown by a connector in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#Employer_sponsorsPolicy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>sponsors group policy</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Employer"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#GroupPolicy"/>
+    <ltd:evidenceBasis>Relationship described in the diagram text</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#Carrier_issuesPolicy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>issues group policy</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Carrier"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#GroupPolicy"/>
+    <ltd:evidenceBasis>Association shown by a connector in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#GroupAdministrator_administersPolicy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>administers group policy</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupAdministrator"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#GroupPolicy"/>
+    <ltd:evidenceBasis>Association shown by a connector in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#Broker_brokerAssociatedWithPolicy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>is associated with group policy</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Broker"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#GroupPolicy"/>
+    <ltd:evidenceBasis>Association shown by a connector in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#GroupAdministrator_administratorAssociatedWithMember">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>is associated with member</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupAdministrator"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#Member"/>
+    <ltd:evidenceBasis>Association shown by a connector in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#GroupPolicy_coversMember">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>covers member</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupPolicy"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#Member"/>
+    <ltd:evidenceBasis>Relationship described in the diagram text</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#GroupPolicy_coversSpousePartner">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>covers eligible spouse or partner</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupPolicy"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#SpousePartner"/>
+    <ltd:evidenceBasis>Association shown by a connector in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#GroupPolicy_coversChildDependent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>covers eligible child dependent</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupPolicy"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#ChildDependent"/>
+    <ltd:evidenceBasis>Association shown by a connector in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#GroupPolicy_coversOtherDependent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>covers eligible other dependent</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupPolicy"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#OtherDependent"/>
+    <ltd:evidenceBasis>Association shown by a connector in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#Member_hasSpousePartner">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has spouse or partner dependent</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Member"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#SpousePartner"/>
+    <ltd:evidenceBasis>Identifier field shown in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#Member_hasChildDependent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has child dependent</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Member"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#ChildDependent"/>
+    <ltd:evidenceBasis>Identifier field shown in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#Member_hasOtherDependent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has other dependent</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Member"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#OtherDependent"/>
+    <ltd:evidenceBasis>Identifier field shown in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#Eligibility_evaluatesMember">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>evaluates eligibility of member</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Eligibility"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#Member"/>
+    <ltd:evidenceBasis>Identifier field shown in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#Eligibility_assessesEligibilityUnderPolicy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>assesses eligibility under group policy</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Eligibility"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#GroupPolicy"/>
+    <ltd:evidenceBasis>Identifier field shown in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#Eligibility_qualifiesEnrollment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>qualifies enrollment</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Eligibility"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#Enrollment"/>
+    <ltd:evidenceBasis>Association shown by a connector in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#Enrollment_enrollsMember">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>enrolls member</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Enrollment"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#Member"/>
+    <ltd:evidenceBasis>Identifier field shown in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#Enrollment_enrollsUnderPolicy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>records enrollment under group policy</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Enrollment"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#GroupPolicy"/>
+    <ltd:evidenceBasis>Identifier field shown in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#LifeEvent_lifeEventConcernsMember">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>concerns member</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#LifeEvent"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#Member"/>
+    <ltd:evidenceBasis>Identifier field shown in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#LifeEvent_triggersEnrollment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>triggers enrollment action</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#LifeEvent"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#Enrollment"/>
+    <ltd:evidenceBasis>Association shown by a connector in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#GroupPolicy_definesBenefitPlan">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>defines benefit plan</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupPolicy"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#BenefitPlan"/>
+    <ltd:evidenceBasis>Identifier field shown in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#BenefitPlan_hasBenefitSchedule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has benefit schedule</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitPlan"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#BenefitSchedule"/>
+    <ltd:evidenceBasis>Identifier field shown in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#BenefitSchedule_includesOwnOccupationBenefit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>may include own occupation benefit</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitSchedule"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#OwnOccupationBenefit"/>
+    <ltd:evidenceBasis>Association shown by a connector in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#BenefitSchedule_includesAnyOccupationBenefit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>may include any occupation benefit</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitSchedule"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#AnyOccupationBenefit"/>
+    <ltd:evidenceBasis>Association shown by a connector in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#BenefitSchedule_includesResidualBenefit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>may include residual or partial disability benefit</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitSchedule"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#ResidualDisabilityBenefit"/>
+    <ltd:evidenceBasis>Association shown by a connector in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#BenefitSchedule_includesRecurrentBenefit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>may include recurrent disability benefit</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitSchedule"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#RecurrentDisabilityBenefit"/>
+    <ltd:evidenceBasis>Association shown by a connector in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#BenefitSchedule_includesOtherFeature">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>may include other plan feature</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitSchedule"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#OtherPlanFeature"/>
+    <ltd:evidenceBasis>Association shown by a connector in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#BenefitPlan_offersOwnOccupationBenefit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>offers own occupation benefit</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitPlan"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#OwnOccupationBenefit"/>
+    <ltd:evidenceBasis>Identifier field shown in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#BenefitPlan_offersAnyOccupationBenefit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>offers any occupation benefit</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitPlan"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#AnyOccupationBenefit"/>
+    <ltd:evidenceBasis>Identifier field shown in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#DisabilityEvent_affectsMember">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>affects member</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#DisabilityEvent"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#Member"/>
+    <ltd:evidenceBasis>Identifier field shown in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#DisabilityEvent_triggersClaim">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>triggers claim</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#DisabilityEvent"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#Claim"/>
+    <ltd:evidenceBasis>Relationship described in the diagram text</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#Claim_claimForMember">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>is filed for member</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Claim"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#Member"/>
+    <ltd:evidenceBasis>Identifier field shown in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#Claim_claimUnderPolicy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>is made under policy</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Claim"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#GroupPolicy"/>
+    <ltd:evidenceBasis>Identifier field shown in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#Claim_supportedByEvidence">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>is supported by evidence</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Claim"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#ClaimEvidence"/>
+    <ltd:evidenceBasis>Identifier field shown in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#Claim_hasDisabilityAssessment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has disability assessment</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Claim"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#DisabilityAssessment"/>
+    <ltd:evidenceBasis>Identifier field shown in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#Claim_hasReturnToWorkRecord">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has return-to-work record</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Claim"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#ReturnToWork"/>
+    <ltd:evidenceBasis>Identifier field shown in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#Claim_hasBenefitCalculation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has benefit calculation</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Claim"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#BenefitCalculation"/>
+    <ltd:evidenceBasis>Identifier field shown in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#Claim_hasOffset">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has offset</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Claim"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#Offset"/>
+    <ltd:evidenceBasis>Identifier field shown in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#BenefitCalculation_determinesBenefitPayment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>determines benefit payment</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitCalculation"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#BenefitPayment"/>
+    <ltd:evidenceBasis>Identifier field shown in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#Offset_reducesCalculatedBenefit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>reduces calculated benefit</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Offset"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#BenefitCalculation"/>
+    <ltd:evidenceBasis>Relationship described in the diagram text</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#BenefitPayment_isPaidToMember">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>is paid to member</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitPayment"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#Member"/>
+    <ltd:evidenceBasis>Relationship described in the diagram text</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#PremiumInvoice_billsGroupPolicy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>bills group policy</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#PremiumInvoice"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#GroupPolicy"/>
+    <ltd:evidenceBasis>Identifier field shown in the diagram</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#ReturnToWork_recordsMemberReturn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>records return to work of member</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ReturnToWork"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#Member"/>
+    <ltd:evidenceBasis>Relationship described in the diagram text</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#DisabilityEvent_usesDisabilityType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>is classified by disability type</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#DisabilityEvent"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#DisabilityType"/>
+    <ltd:evidenceBasis>Entity attribute matches the named reference vocabulary</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#Offset_usesOffsetType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>is classified by offset type</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Offset"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#OffsetType"/>
+    <ltd:evidenceBasis>Entity attribute matches the named reference vocabulary</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#Claim_usesClaimStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has claim status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Claim"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#ClaimStatus"/>
+    <ltd:evidenceBasis>Entity attribute matches the named reference vocabulary</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#BenefitPayment_usesPaymentMethod">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>uses payment method</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitPayment"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#PaymentMethod"/>
+    <ltd:evidenceBasis>Entity attribute matches the named reference vocabulary</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#ReturnToWork_usesReturnToWorkType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has return-to-work type</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ReturnToWork"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#ReturnToWorkType"/>
+    <ltd:evidenceBasis>Entity attribute matches the named reference vocabulary</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#Employer_industryClassification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has industry classification</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Employer"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#IndustryCode"/>
+    <ltd:evidenceBasis>Entity attribute matches the named reference vocabulary</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#GroupPolicy_governingJurisdiction">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has state or jurisdiction</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupPolicy"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#StateJurisdiction"/>
+    <ltd:evidenceBasis>Entity attribute matches the named reference vocabulary</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/ltd#GroupPolicy_definesBenefitSchedule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>defines benefit schedule</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupPolicy"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/ltd#BenefitSchedule"/>
+    <ltd:evidenceBasis>Relationship described in the diagram text</ltd:evidenceBasis>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Employer_fieldEmployerID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Employer ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Employer"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Employer_fieldLegalName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Legal Name</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Employer"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Employer_fieldTypeForProfitNonProfit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Type (For Profit / Non-Profit)</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Employer"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Employer_fieldFEINTaxID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>FEIN / Tax ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Employer"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Employer_fieldIndustry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Industry</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Employer"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Employer_fieldAddress">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Address</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Employer"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Employer_fieldGroupSize">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Group Size</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Employer"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Employer_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Employer"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Broker_fieldBrokerID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Broker ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Broker"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Broker_fieldName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Name</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Broker"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Broker_fieldLicenseRegNo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>License / Reg. No.</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Broker"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Broker_fieldAgencyFirm">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Agency / Firm</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Broker"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Broker_fieldContactInfo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Contact Info</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Broker"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Broker_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Broker"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Carrier_fieldInsurerID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Insurer ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Carrier"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Carrier_fieldNAICCode">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>NAIC Code</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Carrier"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Carrier_fieldName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Name</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Carrier"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Carrier_fieldType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Type</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Carrier"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Carrier_fieldAddress">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Address</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Carrier"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Carrier_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Carrier"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#GroupAdministrator_fieldTPAID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>TPA ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupAdministrator"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#GroupAdministrator_fieldName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Name</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupAdministrator"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#GroupAdministrator_fieldTypeInternalExternal">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Type (Internal / External)</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupAdministrator"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#GroupAdministrator_fieldAdministratorType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Administrator Type</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupAdministrator"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#GroupAdministrator_fieldContactInfo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Contact Info</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupAdministrator"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#GroupAdministrator_fieldSLALevel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>SLA Level</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupAdministrator"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#GroupAdministrator_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupAdministrator"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#GroupPolicy_fieldPolicyID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Policy ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupPolicy"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#GroupPolicy_fieldPolicyNumber">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Policy Number</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupPolicy"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#GroupPolicy_fieldPlanName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Plan Name</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupPolicy"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#GroupPolicy_fieldPolicyTypeLTD">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Policy Type (LTD)</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupPolicy"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#GroupPolicy_fieldIssueDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Issue Date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupPolicy"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#GroupPolicy_fieldEffectiveDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Effective Date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupPolicy"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#GroupPolicy_fieldExpirationDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Expiration Date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupPolicy"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#GroupPolicy_fieldRenewalDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Renewal Date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupPolicy"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#GroupPolicy_fieldFundingTypeFullyInsuredSelfFunded">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Funding Type (Fully Insured / Self-Funded)</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupPolicy"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#GroupPolicy_fieldBillingModePreTaxAfterTax">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Billing Mode (Pre-tax / After-tax)</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupPolicy"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#GroupPolicy_fieldStateJurisdiction">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>State / Jurisdiction</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupPolicy"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#GroupPolicy_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#GroupPolicy"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Member_fieldMemberID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Member ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Member"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Member_fieldPolicyID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Policy ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Member"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of a related concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Member_fieldEmployeeID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Employee ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Member"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Member_fieldSSNTaxID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>SSN / Tax ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Member"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Member_fieldFirstName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>First Name</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Member"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Member_fieldLastName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Last Name</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Member"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Member_fieldDateOfBirth">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Date of Birth</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Member"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Member_fieldGender">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Gender</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Member"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Member_fieldMaritalStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Marital Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Member"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Member_fieldEmploymentStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Employment Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Member"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Member_fieldHireDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Hire Date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Member"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Member_fieldJobClass">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Job Class</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Member"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Member_fieldSalaryEarnings">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Salary / Earnings</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Member"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Member_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Member"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#SpousePartner_fieldDependentID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Dependent ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#SpousePartner"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#SpousePartner_fieldMemberID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Member ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#SpousePartner"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of a related concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#SpousePartner_fieldRelationship">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Relationship</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#SpousePartner"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#SpousePartner_fieldDateOfBirth">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Date of Birth</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#SpousePartner"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#SpousePartner_fieldGender">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Gender</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#SpousePartner"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#SpousePartner_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#SpousePartner"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ChildDependent_fieldDependentID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Dependent ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ChildDependent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ChildDependent_fieldMemberID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Member ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ChildDependent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of a related concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ChildDependent_fieldRelationship">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Relationship</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ChildDependent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ChildDependent_fieldDateOfBirth">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Date of Birth</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ChildDependent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ChildDependent_fieldGender">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Gender</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ChildDependent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ChildDependent_fieldStudentStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Student Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ChildDependent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ChildDependent_fieldDisabledFlag">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Disabled Flag</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ChildDependent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ChildDependent_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ChildDependent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#OtherDependent_fieldDependentID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Dependent ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#OtherDependent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#OtherDependent_fieldMemberID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Member ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#OtherDependent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of a related concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#OtherDependent_fieldRelationship">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Relationship</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#OtherDependent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#OtherDependent_fieldDateOfBirth">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Date of Birth</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#OtherDependent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#OtherDependent_fieldGender">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Gender</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#OtherDependent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#OtherDependent_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#OtherDependent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Eligibility_fieldEligibilityID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Eligibility ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Eligibility"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Eligibility_fieldMemberID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Member ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Eligibility"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of a related concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Eligibility_fieldPolicyID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Policy ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Eligibility"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of a related concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Eligibility_fieldEligibilityDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Eligibility Date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Eligibility"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Eligibility_fieldEligibilityStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Eligibility Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Eligibility"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Eligibility_fieldClassBand">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Class / Band</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Eligibility"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Eligibility_fieldOccupationClass">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Occupation Class</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Eligibility"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Eligibility_fieldPreExistingCondition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Pre-Existing Condition</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Eligibility"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Eligibility_fieldWaitingPeriodDays">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Waiting Period (Days)</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Eligibility"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Eligibility_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Eligibility"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Enrollment_fieldEnrollmentID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Enrollment ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Enrollment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Enrollment_fieldMemberID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Member ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Enrollment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of a related concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Enrollment_fieldPolicyID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Policy ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Enrollment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of a related concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Enrollment_fieldPlanBenefitLevel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Plan / Benefit Level</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Enrollment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Enrollment_fieldBenefitWaitingStartDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Benefit Waiting Start Date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Enrollment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Enrollment_fieldBenefitWaitingEndDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Benefit Waiting End Date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Enrollment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Enrollment_fieldCoverageEffectiveDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Coverage Effective Date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Enrollment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Enrollment_fieldCoverageEndDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Coverage End Date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Enrollment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Enrollment_fieldEliminationPeriodDays">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Elimination Period (Days)</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Enrollment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Enrollment_fieldSalaryBasis">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Salary Basis</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Enrollment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Enrollment_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Enrollment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#LifeEvent_fieldLifeEventID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Life Event ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#LifeEvent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#LifeEvent_fieldMemberID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Member ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#LifeEvent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of a related concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#LifeEvent_fieldEventType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Event Type</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#LifeEvent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <skos:example>New Hire</skos:example>
+    <skos:example>Marriage</skos:example>
+    <skos:example>Birth / Adoption</skos:example>
+    <skos:example>Change in Job Class</skos:example>
+    <skos:example>Open Enrollment</skos:example>
+    <skos:example>Termination</skos:example>
+    <skos:example>Retirement</skos:example>
+    <skos:example>Change in Salary</skos:example>
+    <skos:example>Change in Eligibility</skos:example>
+    <skos:example>Other</skos:example>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#LifeEvent_fieldEventDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Event Date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#LifeEvent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#LifeEvent_fieldEventReason">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Event Reason</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#LifeEvent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#LifeEvent_fieldDocumentDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Document Date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#LifeEvent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#LifeEvent_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#LifeEvent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitPlan_fieldPlanID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Plan ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitPlan"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitPlan_fieldPolicyID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Policy ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitPlan"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of a related concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitPlan_fieldPlanName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Plan Name</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitPlan"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitPlan_fieldPlanTypeOwnAnyOcc">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Plan Type (Own / Any Occ.)</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitPlan"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitPlan_fieldDefinitionType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Definition Type</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitPlan"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitPlan_fieldMaximumBenefitPeriod">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Maximum Benefit Period</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitPlan"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitPlan_fieldBenefitDurationMonths">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Benefit Duration (Months)</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitPlan"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitPlan_fieldDescription">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Description</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitPlan"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitPlan_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitPlan"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitSchedule_fieldScheduleID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Schedule ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitSchedule"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitSchedule_fieldPlanID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Plan ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitSchedule"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of a related concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitSchedule_fieldBenefitFormulaRule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Benefit Formula / Rule</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitSchedule"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitSchedule_fieldBenefitPercentage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Benefit Percentage</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitSchedule"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitSchedule_fieldMaximumMonthlyBenefit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Maximum Monthly Benefit</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitSchedule"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitSchedule_fieldMinimumMonthlyBenefit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Minimum Monthly Benefit</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitSchedule"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitSchedule_fieldEliminationPeriodDays">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Elimination Period (Days)</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitSchedule"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitSchedule_fieldBenefitWaitingPeriodDays">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Benefit Waiting Period (Days)</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitSchedule"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitSchedule_fieldResidualDisability">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Residual Disability %</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitSchedule"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitSchedule_fieldSicknessMentalLimit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Sickness / Mental Limit</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitSchedule"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitSchedule_fieldOccupationChangePeriod">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Occupation Change Period</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitSchedule"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitSchedule_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitSchedule"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitCategory_fieldCategoryID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Category ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitCategory"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitCategory_fieldCategoryName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Category Name</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitCategory"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitCategory_fieldCategoryTypeOwnAnyResidualRecurrentRehabOther">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Category Type (Own / Any / Residual / Recurrent / Rehab / Other)</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitCategory"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitCategory_fieldDescription">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Description</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitCategory"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitCategory_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitCategory"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#OwnOccupationBenefit_fieldBenefitID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Benefit ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#OwnOccupationBenefit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#OwnOccupationBenefit_fieldPlanID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Plan ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#OwnOccupationBenefit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of a related concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#OwnOccupationBenefit_fieldOwnOccupationPeriod">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Own Occupation Period</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#OwnOccupationBenefit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#OwnOccupationBenefit_fieldBenefitPercentage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Benefit Percentage</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#OwnOccupationBenefit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#OwnOccupationBenefit_fieldMaximumBenefit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Maximum Benefit</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#OwnOccupationBenefit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#OwnOccupationBenefit_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#OwnOccupationBenefit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#AnyOccupationBenefit_fieldBenefitID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Benefit ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#AnyOccupationBenefit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#AnyOccupationBenefit_fieldPlanID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Plan ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#AnyOccupationBenefit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of a related concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#AnyOccupationBenefit_fieldAnyOccupationPeriod">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Any Occupation Period</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#AnyOccupationBenefit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#AnyOccupationBenefit_fieldBenefitPercentage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Benefit Percentage</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#AnyOccupationBenefit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#AnyOccupationBenefit_fieldMinimumBenefit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Minimum Benefit</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#AnyOccupationBenefit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#AnyOccupationBenefit_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#AnyOccupationBenefit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ResidualDisabilityBenefit_fieldBenefitID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Benefit ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ResidualDisabilityBenefit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ResidualDisabilityBenefit_fieldResidualBenefit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Residual Benefit %</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ResidualDisabilityBenefit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ResidualDisabilityBenefit_fieldMinimumEarningsThreshold">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Minimum Earnings Threshold</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ResidualDisabilityBenefit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ResidualDisabilityBenefit_fieldMaximumBenefit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Maximum Benefit</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ResidualDisabilityBenefit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ResidualDisabilityBenefit_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ResidualDisabilityBenefit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#RecurrentDisabilityBenefit_fieldBenefitID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Benefit ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#RecurrentDisabilityBenefit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#RecurrentDisabilityBenefit_fieldRecurrentPeriodMonths">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Recurrent Period (Months)</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#RecurrentDisabilityBenefit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#RecurrentDisabilityBenefit_fieldSameCauseYN">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Same Cause (Y/N)</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#RecurrentDisabilityBenefit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#RecurrentDisabilityBenefit_fieldBenefitRestorationYN">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Benefit Restoration (Y/N)</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#RecurrentDisabilityBenefit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#RecurrentDisabilityBenefit_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#RecurrentDisabilityBenefit"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#OtherPlanFeature_fieldFeatureID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Feature ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#OtherPlanFeature"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#OtherPlanFeature_fieldFeatureTypeCOLARehabRetentionSurvivorOther">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Feature Type (COLA / Rehab / Retention / Survivor / Other)</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#OtherPlanFeature"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#OtherPlanFeature_fieldDescription">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Description</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#OtherPlanFeature"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#OtherPlanFeature_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#OtherPlanFeature"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#DisabilityEvent_fieldEventID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Event ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#DisabilityEvent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#DisabilityEvent_fieldMemberID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Member ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#DisabilityEvent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of a related concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#DisabilityEvent_fieldEventDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Event Date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#DisabilityEvent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#DisabilityEvent_fieldLastDayWorked">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Last Day Worked</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#DisabilityEvent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#DisabilityEvent_fieldDisabilityType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Disability Type</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#DisabilityEvent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <skos:example>Sickness</skos:example>
+    <skos:example>Injury</skos:example>
+    <skos:example>Pregnancy</skos:example>
+    <skos:example>Mental</skos:example>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#DisabilityEvent_fieldDescription">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Description</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#DisabilityEvent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#DisabilityEvent_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#DisabilityEvent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ClaimEvidence_fieldEvidenceID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Evidence ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ClaimEvidence"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ClaimEvidence_fieldClaimID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Claim ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ClaimEvidence"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of a related concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ClaimEvidence_fieldEvidenceType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Evidence Type</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ClaimEvidence"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <skos:example>Medical</skos:example>
+    <skos:example>Vocational</skos:example>
+    <skos:example>Functional</skos:example>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ClaimEvidence_fieldProviderSource">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Provider / Source</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ClaimEvidence"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ClaimEvidence_fieldFromDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>From Date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ClaimEvidence"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ClaimEvidence_fieldToDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>To Date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ClaimEvidence"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ClaimEvidence_fieldDocumentDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Document Date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ClaimEvidence"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ClaimEvidence_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ClaimEvidence"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Claim_fieldClaimID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Claim ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Claim"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Claim_fieldMemberID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Member ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Claim"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of a related concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Claim_fieldPolicyID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Policy ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Claim"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of a related concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Claim_fieldClaimType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Claim Type</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Claim"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <skos:example>LTD</skos:example>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Claim_fieldDateClaimReceived">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Date Claim Received</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Claim"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Claim_fieldDateClaimFiled">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Date Claim Filed</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Claim"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Claim_fieldInitialClaim">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Initial Claim</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Claim"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Claim_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Claim"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#DisabilityAssessment_fieldAssessmentID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Assessment ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#DisabilityAssessment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#DisabilityAssessment_fieldClaimID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Claim ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#DisabilityAssessment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of a related concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#DisabilityAssessment_fieldAssessmentType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Assessment Type</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#DisabilityAssessment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <skos:example>Medical</skos:example>
+    <skos:example>Vocational</skos:example>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#DisabilityAssessment_fieldOwnOccupationDecision">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Own Occupation Decision</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#DisabilityAssessment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#DisabilityAssessment_fieldAnyOccupationDecision">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Any Occupation Decision</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#DisabilityAssessment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#DisabilityAssessment_fieldFunctionalCapacity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Functional Capacity</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#DisabilityAssessment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#DisabilityAssessment_fieldDecisionDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Decision Date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#DisabilityAssessment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#DisabilityAssessment_fieldDecisionOutcome">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Decision Outcome</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#DisabilityAssessment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <skos:example>Approved</skos:example>
+    <skos:example>Denied</skos:example>
+    <skos:example>Partial</skos:example>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#DisabilityAssessment_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#DisabilityAssessment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ReturnToWork_fieldRTWID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>RTW ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ReturnToWork"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ReturnToWork_fieldClaimID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Claim ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ReturnToWork"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of a related concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ReturnToWork_fieldRTWType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>RTW Type</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ReturnToWork"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <skos:example>Full</skos:example>
+    <skos:example>Partial</skos:example>
+    <skos:example>Trial</skos:example>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ReturnToWork_fieldWorkStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Work Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ReturnToWork"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ReturnToWork_fieldEarningsAtRTW">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Earnings at RTW</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ReturnToWork"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ReturnToWork_fieldRestrictions">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Restrictions</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ReturnToWork"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ReturnToWork_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ReturnToWork"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitCalculation_fieldCalculationID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Calculation ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitCalculation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitCalculation_fieldClaimID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Claim ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitCalculation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of a related concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitCalculation_fieldCalculationDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Calculation Date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitCalculation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitCalculation_fieldBenefitStartDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Benefit Start Date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitCalculation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitCalculation_fieldBenefitEndDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Benefit End Date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitCalculation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitCalculation_fieldMonthlyEarningsBasis">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Monthly Earnings Basis</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitCalculation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitCalculation_fieldBenefitPercentage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Benefit Percentage</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitCalculation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitCalculation_fieldGrossMonthlyBenefit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Gross Monthly Benefit</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitCalculation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitCalculation_fieldOffsetsApplied">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Offsets Applied</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitCalculation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitCalculation_fieldNetMonthlyBenefit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Net Monthly Benefit</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitCalculation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitCalculation_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitCalculation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Offset_fieldOffsetID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Offset ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Offset"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Offset_fieldClaimID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Claim ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Offset"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of a related concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Offset_fieldOffsetType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Offset Type</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Offset"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <skos:example>SS</skos:example>
+    <skos:example>WC</skos:example>
+    <skos:example>Other Income</skos:example>
+    <skos:example>Pension</skos:example>
+    <skos:example>Retirement</skos:example>
+    <skos:example>Other</skos:example>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Offset_fieldOffsetAmount">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Offset Amount</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Offset"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Offset_fieldReductionRule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Reduction Rule</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Offset"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Offset_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Offset"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitPayment_fieldPaymentID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Payment ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitPayment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitPayment_fieldCalculationID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Calculation ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitPayment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of a related concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitPayment_fieldPaymentType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Payment Type</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitPayment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <skos:example>Monthly</skos:example>
+    <skos:example>Lump Sum</skos:example>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitPayment_fieldPaymentDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Payment Date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitPayment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitPayment_fieldPaymentAmount">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Payment Amount</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitPayment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitPayment_fieldMethod">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Method</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitPayment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <skos:example>EFT</skos:example>
+    <skos:example>Check</skos:example>
+    <skos:example>Other</skos:example>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitPayment_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitPayment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#PremiumInvoice_fieldInvoiceID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Invoice ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#PremiumInvoice"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#PremiumInvoice_fieldPolicyID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Policy ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#PremiumInvoice"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of a related concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#PremiumInvoice_fieldBillingPeriod">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Billing Period</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#PremiumInvoice"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#PremiumInvoice_fieldPremiumAmount">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Premium Amount</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#PremiumInvoice"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#PremiumInvoice_fieldTaxFee">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Tax / Fee</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#PremiumInvoice"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#PremiumInvoice_fieldTotalAmountDue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Total Amount Due</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#PremiumInvoice"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#PremiumInvoice_fieldAmountPaid">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Amount Paid</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#PremiumInvoice"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#PremiumInvoice_fieldDueDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Due Date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#PremiumInvoice"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#PremiumInvoice_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#PremiumInvoice"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Reconciliation_fieldReconciliationID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Reconciliation ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Reconciliation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Reconciliation_fieldType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Type</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Reconciliation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <skos:example>Premium</skos:example>
+    <skos:example>Claim</skos:example>
+    <skos:example>Payment</skos:example>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Reconciliation_fieldPeriod">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Period</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Reconciliation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Reconciliation_fieldVarianceAmount">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Variance Amount</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Reconciliation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Reconciliation_fieldReasonCode">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Reason Code</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Reconciliation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Reconciliation_fieldResolution">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Resolution</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Reconciliation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Reconciliation_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Reconciliation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#OccupationCode_fieldOccupationCode">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Occupation Code</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#OccupationCode"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#OccupationCode_fieldOccupationName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Occupation Name</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#OccupationCode"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#OccupationCode_fieldClassRiskLevel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Class / Risk Level</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#OccupationCode"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#OccupationCode_fieldDescription">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Description</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#OccupationCode"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#OccupationCode_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#OccupationCode"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#IndustryCode_fieldIndustryCode">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Industry Code</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#IndustryCode"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#IndustryCode_fieldIndustryName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Industry Name</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#IndustryCode"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#IndustryCode_fieldDescription">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Description</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#IndustryCode"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#IndustryCode_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#IndustryCode"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#DisabilityType_fieldDisabilityType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Disability Type</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#DisabilityType"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#DisabilityType_fieldTypeName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Type Name</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#DisabilityType"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#DisabilityType_fieldDescription">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Description</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#DisabilityType"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#DisabilityType_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#DisabilityType"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#EliminationPeriodRule_fieldRuleID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Rule ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#EliminationPeriodRule"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#EliminationPeriodRule_fieldRuleName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Rule Name</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#EliminationPeriodRule"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#EliminationPeriodRule_fieldEliminationDays">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Elimination Days</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#EliminationPeriodRule"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#EliminationPeriodRule_fieldWaitingDays">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Waiting Days</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#EliminationPeriodRule"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#EliminationPeriodRule_fieldDescription">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Description</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#EliminationPeriodRule"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitDefinition_fieldDefinitionID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Definition ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitDefinition"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitDefinition_fieldDefinitionName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Definition Name</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitDefinition"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitDefinition_fieldDescription">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Description</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitDefinition"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#BenefitDefinition_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#BenefitDefinition"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#WaitingPeriodRule_fieldRuleID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Rule ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#WaitingPeriodRule"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#WaitingPeriodRule_fieldRuleName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Rule Name</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#WaitingPeriodRule"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#WaitingPeriodRule_fieldWaitingDays">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Waiting Days</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#WaitingPeriodRule"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#WaitingPeriodRule_fieldDescription">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Description</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#WaitingPeriodRule"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#OffsetType_fieldOffsetType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Offset Type</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#OffsetType"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#OffsetType_fieldTypeName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Type Name</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#OffsetType"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#OffsetType_fieldDescription">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Description</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#OffsetType"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#OffsetType_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#OffsetType"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#PaymentMethod_fieldMethodCode">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Method Code</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#PaymentMethod"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#PaymentMethod_fieldMethodName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Method Name</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#PaymentMethod"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#PaymentMethod_fieldDescription">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Description</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#PaymentMethod"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#PaymentMethod_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#PaymentMethod"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Currency_fieldCurrencyCode">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Currency Code</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Currency"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Currency_fieldCurrencyName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Currency Name</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Currency"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Currency_fieldPrecision">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Precision</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Currency"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#Currency_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#Currency"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#StateJurisdiction_fieldStateCode">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>State Code</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#StateJurisdiction"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#StateJurisdiction_fieldStateName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>State Name</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#StateJurisdiction"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#StateJurisdiction_fieldCountry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Country</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#StateJurisdiction"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#StateJurisdiction_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#StateJurisdiction"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ClaimStatus_fieldStatusCode">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status Code</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ClaimStatus"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ClaimStatus_fieldStatusName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status Name</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ClaimStatus"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ClaimStatus_fieldDescription">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Description</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ClaimStatus"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ClaimStatus_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ClaimStatus"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ReturnToWorkType_fieldRTWType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>RTW Type</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ReturnToWorkType"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <ltd:sourceFieldRole>Identifier of this concept</ltd:sourceFieldRole>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ReturnToWorkType_fieldTypeName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Type Name</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ReturnToWorkType"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ReturnToWorkType_fieldDescription">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Description</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ReturnToWorkType"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/ltd#ReturnToWorkType_fieldStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/ltd#ReturnToWorkType"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+  <skos:ConceptScheme rdf:about="https://example.org/ontology/ltd#catalog_kpis">
+    <skos:prefLabel>KPIs and metrics</skos:prefLabel>
+  </skos:ConceptScheme>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#kpis_LTDClaimIncidenceRate">
+    <skos:prefLabel>LTD Claim Incidence Rate</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_kpis"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#kpis_NewLTDClaimsCount">
+    <skos:prefLabel>New LTD Claims (Count)</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_kpis"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#kpis_ActiveLTDClaimsCount">
+    <skos:prefLabel>Active LTD Claims (Count)</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_kpis"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#kpis_AverageBenefitDurationMonths">
+    <skos:prefLabel>Average Benefit Duration (Months)</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_kpis"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#kpis_AverageEliminationPeriodDays">
+    <skos:prefLabel>Average Elimination Period (Days)</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_kpis"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#kpis_AverageMonthlyBenefitPaid">
+    <skos:prefLabel>Average Monthly Benefit Paid</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_kpis"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#kpis_GrossLTDSpend">
+    <skos:prefLabel>Gross LTD Spend</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_kpis"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#kpis_NetLTDSpendAfterOffsets">
+    <skos:prefLabel>Net LTD Spend (After Offsets)</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_kpis"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#kpis_ClaimApprovalRate">
+    <skos:prefLabel>Claim Approval Rate</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_kpis"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#kpis_ClaimDenialRate">
+    <skos:prefLabel>Claim Denial Rate</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_kpis"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#kpis_OwnOccupationApprovalRate">
+    <skos:prefLabel>Own Occupation Approval Rate</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_kpis"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#kpis_AnyOccupationApprovalRate">
+    <skos:prefLabel>Any Occupation Approval Rate</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_kpis"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#kpis_RecurrentDisabilityRate">
+    <skos:prefLabel>Recurrent Disability Rate</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_kpis"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#kpis_ReturnToWorkRate">
+    <skos:prefLabel>Return-to-Work Rate</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_kpis"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#kpis_AverageDaysToDecision">
+    <skos:prefLabel>Average Days to Decision</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_kpis"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#kpis_AverageDaysToFirstPayment">
+    <skos:prefLabel>Average Days to First Payment</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_kpis"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#kpis_OffsetOfGrossBenefit">
+    <skos:prefLabel>Offset % of Gross Benefit</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_kpis"/>
+  </skos:Concept>
+  <skos:ConceptScheme rdf:about="https://example.org/ontology/ltd#catalog_reports">
+    <skos:prefLabel>Reports and dashboards</skos:prefLabel>
+  </skos:ConceptScheme>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#reports_LTDSummary">
+    <skos:prefLabel>LTD Summary</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_reports"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#reports_ClaimStatusReport">
+    <skos:prefLabel>Claim Status Report</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_reports"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#reports_BenefitPaymentReport">
+    <skos:prefLabel>Benefit Payment Report</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_reports"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#reports_OffsetsAnalysis">
+    <skos:prefLabel>Offsets Analysis</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_reports"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#reports_ReturnToWorkReport">
+    <skos:prefLabel>Return-to-Work Report</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_reports"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#reports_ProviderReport">
+    <skos:prefLabel>Provider Report</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_reports"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#reports_FinancialSummary">
+    <skos:prefLabel>Financial Summary</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_reports"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#reports_TrendAnalysis">
+    <skos:prefLabel>Trend Analysis</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_reports"/>
+  </skos:Concept>
+  <skos:ConceptScheme rdf:about="https://example.org/ontology/ltd#catalog_marts">
+    <skos:prefLabel>Data marts and subject areas</skos:prefLabel>
+  </skos:ConceptScheme>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#marts_LTDClaimsMart">
+    <skos:prefLabel>LTD Claims Mart</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_marts"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#marts_BenefitPaymentsMart">
+    <skos:prefLabel>Benefit Payments Mart</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_marts"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#marts_OffsetsMart">
+    <skos:prefLabel>Offsets Mart</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_marts"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#marts_ProviderVendorMart">
+    <skos:prefLabel>Provider / Vendor Mart</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_marts"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#marts_Member360720Mart">
+    <skos:prefLabel>Member 360 / 720 Mart</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_marts"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#marts_FinancialBillingMart">
+    <skos:prefLabel>Financial &amp; Billing Mart</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_marts"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#marts_RTWOutcomesMart">
+    <skos:prefLabel>RTW &amp; Outcomes Mart</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_marts"/>
+  </skos:Concept>
+  <skos:ConceptScheme rdf:about="https://example.org/ontology/ltd#catalog_useCases">
+    <skos:prefLabel>Analytics use cases</skos:prefLabel>
+  </skos:ConceptScheme>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#useCases_RiskScoring">
+    <skos:prefLabel>Risk Scoring</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_useCases"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#useCases_PredictiveClaimModeling">
+    <skos:prefLabel>Predictive Claim Modeling</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_useCases"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#useCases_ClaimDurationPrediction">
+    <skos:prefLabel>Claim Duration Prediction</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_useCases"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#useCases_EarlyIntervention">
+    <skos:prefLabel>Early Intervention</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_useCases"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#useCases_FraudDetection">
+    <skos:prefLabel>Fraud Detection</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_useCases"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#useCases_UtilizationAnalytics">
+    <skos:prefLabel>Utilization Analytics</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_useCases"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#useCases_CostOptimization">
+    <skos:prefLabel>Cost Optimization</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_useCases"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://example.org/ontology/ltd#useCases_WhatIfScenarioAnalysis">
+    <skos:prefLabel>What-if Scenario Analysis</skos:prefLabel>
+    <skos:inScheme rdf:resource="https://example.org/ontology/ltd#catalog_useCases"/>
+  </skos:Concept>
+</rdf:RDF>

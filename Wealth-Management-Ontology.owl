@@ -1,0 +1,2332 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rdf:RDF xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" xmlns:wm="https://example.org/ontology/wealth-management#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:skos="http://www.w3.org/2004/02/skos/core#">
+  <owl:Ontology rdf:about="https://example.org/ontology/wealth-management">
+    <owl:versionIRI rdf:resource="https://example.org/ontology/wealth-management/1.0"/>
+    <owl:versionInfo>1.0</owl:versionInfo>
+    <rdfs:label>Wealth Management Business Ontology</rdfs:label>
+    <dcterms:source>User-supplied wealth-management domain notes (Pasted text.txt)</dcterms:source>
+    <rdfs:comment>Conceptual model of wealth-management parties, accounts, investments, accounting, fees, performance and servicing. Direct business links and qualified role records support different uses. Historical ownership attribution requires dated assignments and an approved allocation policy.</rdfs:comment>
+    <wm:scopeNote>Direct client/account predicates describe distinct business relationships. Dated account-role assignments support as-of ownership queries. The model infers no ownership from beneficiary or power-of-attorney status.</wm:scopeNote>
+    <wm:scopeNote>A household client classification is a vocabulary item; a Household node represents a grouping with named members. Source client type and role examples are treated as open vocabularies.</wm:scopeNote>
+    <wm:scopeNote>The source account and holding attributes support the holding–account relationship. Portfolio membership alone does not specify physical keys, effective dating or join cardinality.</wm:scopeNote>
+    <wm:scopeNote>The listed asset classifications and account types can overlap. The notes supply no rule making them exhaustive or mutually exclusive.</wm:scopeNote>
+    <wm:scopeNote>The source lists “LIFE / FIFO / Avg Price” under tax lots. “LIFE” is kept here verbatim as an unresolved label. The two unambiguous accounting methods appear in the vocabulary.</wm:scopeNote>
+    <wm:scopeNote>Fee thresholds, example rates, as-of price rules, portfolio allocation, high-water marks and benchmark use depend on the relevant agreement or governed method. No global calculation or compliance assertion is made by this ontology.</wm:scopeNote>
+    <wm:scopeNote>Analytics terms are definitions suitable for discovery. Periods, currency, cash-flow timing, day counts, benchmark, pricing rules, risk confidence level and return conventions must be specified where applicable before a metric can be computed.</wm:scopeNote>
+    <wm:scopeNote>Dated position observations and the instrument-price relationship provide a way to implement historical reporting. Source-to-column mappings and data-feed identifiers are not supplied.</wm:scopeNote>
+    <wm:scopeNote>Business classes, properties and vocabulary use a local example namespace. Source-named standards are textual cross-references. Physical tables and column bindings require catalog evidence.</wm:scopeNote>
+  </owl:Ontology>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/wealth-management#subjectArea">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+    <rdfs:label>Subject area</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/wealth-management#modelBasis">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+    <rdfs:label>Modeling basis</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/wealth-management#sourceStandard">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+    <rdfs:label>Standards reference as written in the source</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:AnnotationProperty rdf:about="https://example.org/ontology/wealth-management#scopeNote">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+    <rdfs:label>Scope or clarification</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#Client">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Client</rdfs:label>
+    <rdfs:comment>Party participating as a client of the wealth-management business.</rdfs:comment>
+    <wm:subjectArea>Clients, households and advice</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+    <wm:sourceStandard>BIAN Party Reference Data Directory</wm:sourceStandard>
+    <wm:sourceStandard>FIBO Party</wm:sourceStandard>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#ownsAccount"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#Account"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#beneficiaryOfAccount"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#Account"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#holdsPowerOfAttorneyFor"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#Account"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#clientRiskProfile"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#RiskProfile"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#hasInteraction"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#Interaction"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#hasClientType"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#ClientType"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#hasClientCapacity"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#ClientCapacity"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#clientDocument"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#Document"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#clientPerformanceObservation"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#PerformanceObservation"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#hasComplianceReview"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#ComplianceReview"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#hasScopedIdentifier"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#ClientIdentifier"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#Household">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Household</rdfs:label>
+    <rdfs:comment>Grouping for client membership and household-level reporting.</rdfs:comment>
+    <wm:subjectArea>Clients, households and advice</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#hasMember"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#Client"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#Advisor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Advisor</rdfs:label>
+    <rdfs:comment>Advisor or relationship manager covering a client.</rdfs:comment>
+    <wm:subjectArea>Clients, households and advice</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#coversClient"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#Client"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#ClientType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Client type</rdfs:label>
+    <rdfs:comment>Vocabulary of client classifications used in the supplied notes.</rdfs:comment>
+    <wm:subjectArea>Clients, households and advice</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#ClientCapacity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Client capacity</rdfs:label>
+    <rdfs:comment>Vocabulary of business or representative capacities listed in the notes.</rdfs:comment>
+    <wm:subjectArea>Clients, households and advice</wm:subjectArea>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#HouseholdMembership">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Household membership</rdfs:label>
+    <rdfs:comment>Dated link from a client to a household for historical membership reporting.</rdfs:comment>
+    <wm:subjectArea>Clients, households and advice</wm:subjectArea>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#membershipClient"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#Client"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#membershipHousehold"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#Household"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#Account">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Account</rdfs:label>
+    <rdfs:comment>Account with a mandate, status and base currency.</rdfs:comment>
+    <wm:subjectArea>Accounts and mandates</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+    <wm:sourceStandard>BIAN Current Account / Investment Account</wm:sourceStandard>
+    <wm:sourceStandard>FIBO Account</wm:sourceStandard>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#containsPortfolio"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#Portfolio"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#recordsTransaction"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#Transaction"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#accountRiskProfile"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#RiskProfile"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#accountClassification"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#AccountType"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#hasMarginSnapshot"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#MarginSnapshot"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#AccountType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Account type</rdfs:label>
+    <rdfs:comment>Account classification such as brokerage, retirement or omnibus. Classifications may overlap.</rdfs:comment>
+    <wm:subjectArea>Accounts and mandates</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#AccountRoleType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Account role type</rdfs:label>
+    <rdfs:comment>Capacity of a client with respect to an account.</rdfs:comment>
+    <wm:subjectArea>Accounts and mandates</wm:subjectArea>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#AccountRoleAssignment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Account role assignment</rdfs:label>
+    <rdfs:comment>Dated client-to-account capacity with its own role and, where applicable, an ownership percentage.</rdfs:comment>
+    <wm:subjectArea>Accounts and mandates</wm:subjectArea>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#assignedClient"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#Client"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#assignedAccount"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#Account"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#assignedRoleType"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#AccountRoleType"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#Portfolio">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Portfolio</rdfs:label>
+    <rdfs:comment>Grouping of holdings associated with an account.</rdfs:comment>
+    <wm:subjectArea>Portfolios, holdings and instruments</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+    <wm:sourceStandard>BIAN Portfolio Management</wm:sourceStandard>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#hasHolding"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#Holding"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#usesModelPortfolio"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#ModelPortfolio"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#hasRebalancing"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#Rebalancing"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#portfolioPerformanceObservation"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#PerformanceObservation"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#Holding">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Holding / Position</rdfs:label>
+    <rdfs:comment>A position in an instrument that carries quantity and market value. Identifiers identify the position and its account.</rdfs:comment>
+    <wm:subjectArea>Portfolios, holdings and instruments</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#heldInstrument"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#FinancialInstrument"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#holdingAccount"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#Account"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#hasPositionSnapshot"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#PositionSnapshot"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#holdingHasTaxLot"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#TaxLot"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#FinancialInstrument">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Product / Instrument</rdfs:label>
+    <rdfs:comment>The financial product or instrument referenced by a holding.</rdfs:comment>
+    <wm:subjectArea>Portfolios, holdings and instruments</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#instrumentClassification"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#AssetClassification"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#instrumentForm"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#InstrumentType"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#AssetClassification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Asset classification</rdfs:label>
+    <rdfs:comment>Source categories used to classify an instrument. Multiple classifications can be used.</rdfs:comment>
+    <wm:subjectArea>Portfolios, holdings and instruments</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#InstrumentType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Instrument type</rdfs:label>
+    <rdfs:comment>More specific instrument or product forms supplied as examples.</rdfs:comment>
+    <wm:subjectArea>Portfolios, holdings and instruments</wm:subjectArea>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#instrumentTypeCategory"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#AssetClassification"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#Transaction">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Transaction / Activity</rdfs:label>
+    <rdfs:comment>Investment transaction or activity recorded by an account.</rdfs:comment>
+    <wm:subjectArea>Investment transactions</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+    <wm:sourceStandard>BIAN Investment Execution</wm:sourceStandard>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#transactionFamily"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#ActivityFamily"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#transactionActivityType"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#ActivityFamily">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Activity family</rdfs:label>
+    <rdfs:comment>Family used to group investment activity, including trades and corporate actions.</rdfs:comment>
+    <wm:subjectArea>Investment transactions</wm:subjectArea>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#ActivityType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Activity type</rdfs:label>
+    <rdfs:comment>Action type within the transaction or corporate action vocabulary.</rdfs:comment>
+    <wm:subjectArea>Investment transactions</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#activityTypeFamily"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#ActivityFamily"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#RiskProfile">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Risk profile</rdfs:label>
+    <rdfs:comment>Client or account profile used in risk assessment.</rdfs:comment>
+    <wm:subjectArea>Risk and compliance</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#Interaction">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Client interaction</rdfs:label>
+    <rdfs:comment>Event in a client interaction history.</rdfs:comment>
+    <wm:subjectArea>Client service and documents</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#interactionKind"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#InteractionType"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#InteractionType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Interaction type</rdfs:label>
+    <rdfs:comment>Interaction channel or service activity type.</rdfs:comment>
+    <wm:subjectArea>Client service and documents</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#Document">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Document</rdfs:label>
+    <rdfs:comment>Document used in the wealth business such as a KYC record, statement or contract.</rdfs:comment>
+    <wm:subjectArea>Client service and documents</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#documentKind"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#DocumentType"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#DocumentType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Document type</rdfs:label>
+    <rdfs:comment>Kind of document held by the firm.</rdfs:comment>
+    <wm:subjectArea>Client service and documents</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#ModelPortfolio">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Model portfolio</rdfs:label>
+    <rdfs:comment>Reference portfolio used in portfolio construction.</rdfs:comment>
+    <wm:subjectArea>Portfolio construction</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#setsAllocationTarget"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#AllocationTarget"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#AllocationTarget">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Asset allocation target</rdfs:label>
+    <rdfs:comment>A proposed representation of a target weight for an asset classification within a model portfolio.</rdfs:comment>
+    <wm:subjectArea>Portfolio construction</wm:subjectArea>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#targetsAssetClassification"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#AssetClassification"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#Rebalancing">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Rebalancing</rdfs:label>
+    <rdfs:comment>A portfolio activity that reviews or adjusts actual allocation against a target.</rdfs:comment>
+    <wm:subjectArea>Portfolio construction</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#usesTargetForRebalancing"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#AllocationTarget"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#generatesRebalancingTrade"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#Transaction"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#rebalanceUsesBenchmark"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#Benchmark"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#PositionSnapshot">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Position snapshot</rdfs:label>
+    <rdfs:comment>A position measured at a particular valuation date, supporting current and historical reports.</rdfs:comment>
+    <wm:subjectArea>Position and portfolio accounting</wm:subjectArea>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#usesMarketPrice"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#MarketPrice"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#usesExchangeRate"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#ExchangeRateObservation"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#MarketPrice">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Market price observation</rdfs:label>
+    <rdfs:comment>An instrument price observed as of a specific date for valuation.</rdfs:comment>
+    <wm:subjectArea>Position and portfolio accounting</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#priceForInstrument"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#FinancialInstrument"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#TaxLot">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Tax lot</rdfs:label>
+    <rdfs:comment>A quantity acquired within a holding and considered in cost and gain/loss accounting.</rdfs:comment>
+    <wm:subjectArea>Position and portfolio accounting</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#lotUsesAccountingMethod"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#LotAccountingMethod"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#LotAccountingMethod">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Lot accounting method</rdfs:label>
+    <rdfs:comment>A controlled label for the method used to determine accounting cost.</rdfs:comment>
+    <wm:subjectArea>Position and portfolio accounting</wm:subjectArea>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#LotRealization">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Lot realization</rdfs:label>
+    <rdfs:comment>A proposed record connecting the disposed portion of one lot to the disposing transaction and its realized result.</rdfs:comment>
+    <wm:subjectArea>Position and portfolio accounting</wm:subjectArea>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#realizesTaxLot"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#TaxLot"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#disposalTransaction"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#Transaction"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#MarginSnapshot">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Margin snapshot</rdfs:label>
+    <rdfs:comment>A dated representation of a margin account balance, leverage and mark-to-market value.</rdfs:comment>
+    <wm:subjectArea>Margin</wm:subjectArea>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#associatedHouseCall"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#HouseCall"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#HouseCall">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>House call</rdfs:label>
+    <rdfs:comment>An event representing a request to address a margin deficiency under the applicable account terms.</rdfs:comment>
+    <wm:subjectArea>Margin</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#FeeSchedule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Fee schedule</rdfs:label>
+    <rdfs:comment>Terms used to determine a charge or commission. Schedule details may vary by agreement.</rdfs:comment>
+    <wm:subjectArea>Fees and revenue</wm:subjectArea>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#usesChargeCategory"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#ChargeCategory"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#usesAdvisoryChargingBasis"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#AdvisoryChargingBasis"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#containsFeeTier"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#FeeTier"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#FeeTier">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Fee tier</rdfs:label>
+    <rdfs:comment>A rate band in a tiered fee schedule.</rdfs:comment>
+    <wm:subjectArea>Fees and revenue</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#FeeAssessment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Fee or commission assessment</rdfs:label>
+    <rdfs:comment>A proposed record of a specific amount assessed under a fee or commission schedule.</rdfs:comment>
+    <wm:subjectArea>Fees and revenue</wm:subjectArea>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#assessedUnderFeeSchedule"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#FeeSchedule"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#chargeForPortfolio"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#Portfolio"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#chargeForTransaction"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#Transaction"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#chargeForInstrument"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#FinancialInstrument"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#ChargeCategory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Fee or commission category</rdfs:label>
+    <rdfs:comment>Named forms of charges and revenue in the source.</rdfs:comment>
+    <wm:subjectArea>Fees and revenue</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#AdvisoryChargingBasis">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Advisory charging basis</rdfs:label>
+    <rdfs:comment>Named methods for determining an advisory charge.</rdfs:comment>
+    <wm:subjectArea>Fees and revenue</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#PerformanceObservation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Performance or risk observation</rdfs:label>
+    <rdfs:comment>A measured value over a defined period under a stated method and scope.</rdfs:comment>
+    <wm:subjectArea>Performance and analytics</wm:subjectArea>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#observationUsesMeasure"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#AnalyticsMeasure"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#observationUsesBenchmark"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#Benchmark"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#AnalyticsMeasure">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Performance or risk measure</rdfs:label>
+    <rdfs:comment>A named measure in the source analytics catalog. Formula conventions and valid uses can be governed independently.</rdfs:comment>
+    <wm:subjectArea>Performance and analytics</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#Benchmark">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Benchmark</rdfs:label>
+    <rdfs:comment>A comparison reference for portfolio performance or allocation.</rdfs:comment>
+    <wm:subjectArea>Performance and analytics</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#SuitabilityRule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Suitability rule</rdfs:label>
+    <rdfs:comment>A rule used in assessing suitability against an applicable profile and context.</rdfs:comment>
+    <wm:subjectArea>Risk and compliance</wm:subjectArea>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#usesClientRiskProfile"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#RiskProfile"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#ComplianceReview">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Compliance review</rdfs:label>
+    <rdfs:comment>A proposed dated record of AML and KYC status, classification, and supporting evidence.</rdfs:comment>
+    <wm:subjectArea>Risk and compliance</wm:subjectArea>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#supportedByReviewDocument"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#Document"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="https://example.org/ontology/wealth-management#considersSuitabilityRule"/>
+        <owl:allValuesFrom rdf:resource="https://example.org/ontology/wealth-management#SuitabilityRule"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#ClientIdentifier">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Client identifier</rdfs:label>
+    <rdfs:comment>A scoped identifier used to reconcile client records across source systems. A match requires provenance and the applicable identity rules.</rdfs:comment>
+    <wm:subjectArea>Clients and accounts</wm:subjectArea>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ontology/wealth-management#ExchangeRateObservation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Exchange rate observation</rdfs:label>
+    <rdfs:comment>A dated currency pair quotation available when a value requires conversion to the reporting currency. Quotation and rate-selection conventions are governed externally.</rdfs:comment>
+    <wm:subjectArea>Valuation and accounting</wm:subjectArea>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#hasMember">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has member</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Household"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#Client"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#ownsAccount">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>owns account</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Client"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#Account"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#beneficiaryOfAccount">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>is beneficiary of account</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Client"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#Account"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#holdsPowerOfAttorneyFor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>holds power of attorney for account</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Client"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#Account"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#coversClient">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>covers client</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Advisor"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#Client"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#containsPortfolio">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>contains portfolio</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Account"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#Portfolio"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#hasHolding">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has holding</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Portfolio"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#Holding"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#heldInstrument">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>is a position in</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Holding"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#FinancialInstrument"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#holdingAccount">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>is recorded against account</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Holding"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#Account"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#recordsTransaction">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>records transaction</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Account"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#Transaction"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#clientRiskProfile">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has client risk profile</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Client"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#RiskProfile"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#accountRiskProfile">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has account risk profile</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Account"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#RiskProfile"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#hasInteraction">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has interaction</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Client"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#Interaction"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#hasClientType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has client type</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Client"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#ClientType"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#hasClientCapacity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has client capacity</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Client"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#ClientCapacity"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#accountClassification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has account type</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Account"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#AccountType"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#membershipClient">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>identifies member client</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#HouseholdMembership"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#Client"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#membershipHousehold">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>identifies household</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#HouseholdMembership"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#Household"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#assignedClient">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>assigns client</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#AccountRoleAssignment"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#Client"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#assignedAccount">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>identifies account</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#AccountRoleAssignment"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#Account"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#assignedRoleType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>designates account role</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#AccountRoleAssignment"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#AccountRoleType"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#instrumentClassification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has asset classification</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#FinancialInstrument"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#AssetClassification"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#instrumentForm">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has instrument type</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#FinancialInstrument"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#InstrumentType"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#transactionFamily">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has activity family</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Transaction"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#ActivityFamily"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#transactionActivityType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has activity type</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Transaction"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#interactionKind">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has interaction type</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Interaction"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#InteractionType"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#documentKind">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has document type</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Document"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#DocumentType"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#clientDocument">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has associated document</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Client"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#Document"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#activityTypeFamily">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>belongs to activity family</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#ActivityFamily"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#instrumentTypeCategory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>is listed under source asset classification</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#InstrumentType"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#AssetClassification"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#usesModelPortfolio">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>uses model portfolio</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Portfolio"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#ModelPortfolio"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#setsAllocationTarget">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>sets allocation target</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#ModelPortfolio"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#AllocationTarget"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#hasRebalancing">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has rebalancing activity</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Portfolio"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#Rebalancing"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#usesTargetForRebalancing">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>uses allocation target</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Rebalancing"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#AllocationTarget"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#generatesRebalancingTrade">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>generates rebalancing transaction</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Rebalancing"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#Transaction"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#targetsAssetClassification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>targets asset classification</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#AllocationTarget"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#AssetClassification"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#hasPositionSnapshot">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has position snapshot</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Holding"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#PositionSnapshot"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#usesMarketPrice">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>uses as-of market price</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#PositionSnapshot"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#MarketPrice"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#priceForInstrument">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>is a price for instrument</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#MarketPrice"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#FinancialInstrument"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#holdingHasTaxLot">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has tax lot</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Holding"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#TaxLot"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#lotUsesAccountingMethod">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>uses cost accounting method</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#TaxLot"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#LotAccountingMethod"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#realizesTaxLot">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>realizes a portion of tax lot</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#LotRealization"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#TaxLot"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#disposalTransaction">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>records disposal transaction</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#LotRealization"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#Transaction"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#hasMarginSnapshot">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has margin snapshot</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Account"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#MarginSnapshot"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#associatedHouseCall">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>is associated with house call</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#MarginSnapshot"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#HouseCall"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#usesChargeCategory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>specifies fee or commission category</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#FeeSchedule"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#ChargeCategory"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#usesAdvisoryChargingBasis">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>specifies advisory charging basis</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#FeeSchedule"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#AdvisoryChargingBasis"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#containsFeeTier">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>contains fee tier</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#FeeSchedule"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#FeeTier"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#assessedUnderFeeSchedule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>assessed under fee schedule</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#FeeAssessment"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#FeeSchedule"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#chargeForPortfolio">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>is attributed to portfolio</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#FeeAssessment"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#Portfolio"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#chargeForTransaction">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>is attributable to transaction</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#FeeAssessment"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#Transaction"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#chargeForInstrument">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>is attributable to instrument</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#FeeAssessment"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#FinancialInstrument"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#portfolioPerformanceObservation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has performance or risk observation</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Portfolio"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#PerformanceObservation"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#clientPerformanceObservation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has investor-level performance observation</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Client"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#PerformanceObservation"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#observationUsesMeasure">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>reports measure</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#PerformanceObservation"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#AnalyticsMeasure"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#observationUsesBenchmark">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>uses comparison benchmark</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#PerformanceObservation"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#Benchmark"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#rebalanceUsesBenchmark">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>uses comparison benchmark</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Rebalancing"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#Benchmark"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#usesClientRiskProfile">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>uses risk profile</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#SuitabilityRule"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#RiskProfile"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#hasComplianceReview">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has compliance review</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Client"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#ComplianceReview"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#supportedByReviewDocument">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>is supported by document</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#ComplianceReview"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#Document"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#considersSuitabilityRule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>considers suitability rule</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#ComplianceReview"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#SuitabilityRule"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#hasScopedIdentifier">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has source-scoped identifier</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Client"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#ClientIdentifier"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ontology/wealth-management#usesExchangeRate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>uses exchange rate for reporting</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#PositionSnapshot"/>
+    <rdfs:range rdf:resource="https://example.org/ontology/wealth-management#ExchangeRateObservation"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#clientId">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>client ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Client"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#clientKycStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>client KYC status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Client"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#clientSegment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>segmentation</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Client"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#clientLifecycleStage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>lifecycle stage</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Client"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#householdMembershipFrom">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>membership valid from</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#HouseholdMembership"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#householdMembershipUntil">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>membership valid until</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#HouseholdMembership"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#accountId">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>account ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Account"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#accountStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>account status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Account"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#accountMandate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>account mandate</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Account"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#accountMandateRules">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>mandate rules</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Account"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#accountTaxStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>tax status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Account"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#accountTaxWrapper">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>tax wrapper</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Account"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#accountBaseCurrency">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>base currency</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Account"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#accountOpenDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>open date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Account"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#assignmentOwnershipPercentage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>ownership percentage</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#AccountRoleAssignment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#assignmentFrom">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>role valid from</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#AccountRoleAssignment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#assignmentUntil">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>role valid until</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#AccountRoleAssignment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#holdingId">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>holding ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Holding"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#holdingName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>holding name</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Holding"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#holdingQuantity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>quantity</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Holding"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#holdingMarketValue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>market value</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#Holding"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#instrumentProductId">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>product ID</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#FinancialInstrument"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#targetAllocationWeight">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Target allocation weight</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#AllocationTarget"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#allocationTargetDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Target effective date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#AllocationTarget"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#positionAsOfDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Position as-of date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#PositionSnapshot"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#positionSnapshotQuantity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>As-of quantity</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#PositionSnapshot"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#positionMarketValue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>As-of market value</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#PositionSnapshot"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#positionValueCurrency">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Valuation currency</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#PositionSnapshot"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#unrealizedGainLoss">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Unrealized gain or loss</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#PositionSnapshot"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#priceAsOfDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Price as-of date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#MarketPrice"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#observedPrice">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Observed market price</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#MarketPrice"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#quotedPriceCurrency">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Quote currency</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#MarketPrice"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#observablePriceSource">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Price source</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#MarketPrice"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#lotCostBasis">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Lot cost basis</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#TaxLot"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#lotAcquisitionDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Lot acquisition date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#TaxLot"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#remainingLotQuantity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Remaining lot quantity</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#TaxLot"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#lotRealizedGainLoss">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Realized gain or loss</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#LotRealization"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#lotRealizationDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Realization date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#LotRealization"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#marginSnapshotDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Margin as-of date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#MarginSnapshot"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#marginMarkToMarket">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Margin mark-to-market value</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#MarginSnapshot"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#marginBalance">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Margin balance</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#MarginSnapshot"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#marginLeverageRatio">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Leverage ratio</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#MarginSnapshot"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#houseCallThreshold">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>House-call threshold</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#HouseCall"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#scheduleAnnualFeeRate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Annualized advisory fee rate</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#FeeSchedule"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#performanceHurdleRate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Performance hurdle rate</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#FeeSchedule"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#schedulePerformanceFeeRate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Performance fee rate</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#FeeSchedule"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#assessmentHighWaterMark">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>High-water mark used in assessment</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#FeeAssessment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#feeValuationConvention">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Fee valuation or averaging convention</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#FeeSchedule"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#tierLowerAmount">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Tier lower amount</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#FeeTier"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#tierUpperAmount">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Tier upper amount</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#FeeTier"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#tierFeeRate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Tier fee rate</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#FeeTier"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#assessedChargeAmount">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Assessed charge amount</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#FeeAssessment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#assessmentCurrency">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Charge currency</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#FeeAssessment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#observationPeriodStart">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Observation period start</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#PerformanceObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#observationPeriodEnd">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Observation period end</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#PerformanceObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#observedMeasureValue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Observed measure value</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#PerformanceObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#observationMeasureUnit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Observation unit</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#PerformanceObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#complianceAsOfDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Review as-of date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#ComplianceReview"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#reviewAmlStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>AML status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#ComplianceReview"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#reviewKycStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>KYC status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#ComplianceReview"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#reviewRegulatoryClassification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>Regulatory classification</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#ComplianceReview"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#identifierScheme">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>identifier scheme or source system</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#ClientIdentifier"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#identifierValue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>identifier value</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#ClientIdentifier"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#positionBalance">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>as-of balance</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#PositionSnapshot"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <wm:modelBasis>Documented in the supplied wealth-management notes</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#exchangeRateDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>exchange rate as-of date</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#ExchangeRateObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#fromCurrency">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>source currency</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#ExchangeRateObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#toCurrency">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>target currency</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#ExchangeRateObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#quotedExchangeRate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>units of target currency per unit of source currency</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#ExchangeRateObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ontology/wealth-management#exchangeRateSource">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>rate provider or source</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/ontology/wealth-management#ExchangeRateObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <wm:modelBasis>Proposed modeling choice</wm:modelBasis>
+  </owl:DatatypeProperty>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#clientTypeIndividual">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Individual</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ClientType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#clientTypeHousehold">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Household</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ClientType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#clientTypeInstitution">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Institution</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ClientType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#clientTypeLegalEntity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Legal entity</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ClientType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#capacityAdvisor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Advisor / relationship manager</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ClientCapacity"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#capacityBroker">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Intermediary / broker</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ClientCapacity"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#capacityBeneficiary">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Beneficiary</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ClientCapacity"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#capacityTrustee">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Trustee</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ClientCapacity"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#capacityGuardian">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Guardian</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ClientCapacity"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#rolePrimaryOwner">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Primary owner</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AccountRoleType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#roleJointOwner">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Joint owner</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AccountRoleType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#roleBeneficiary">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Beneficiary</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AccountRoleType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#roleNominee">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Nominee</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AccountRoleType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#rolePowerOfAttorney">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Power of attorney</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AccountRoleType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#accountTypeBrokerage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Brokerage</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AccountType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#accountTypeAdvisory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Advisory</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AccountType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#accountTypeRetirement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Retirement (IRA / Pension)</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AccountType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#accountTypeTrust">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Trust</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AccountType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#accountTypeCustody">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Custody</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AccountType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#accountTypeMargin">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Margin</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AccountType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#accountTypeCash">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Cash</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AccountType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#accountTypeDiscretionary">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Discretionary</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AccountType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#accountTypeNonDiscretionary">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Non-discretionary</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AccountType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#accountTypeEscrow">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Escrow</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AccountType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#accountTypeOmnibus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Omnibus</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AccountType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#assetClassCashEquivalent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Cash equivalent</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AssetClassification"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#assetClassForeignExchange">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Foreign exchange (FX)</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AssetClassification"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#assetClassETF">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Exchange-traded fund (ETF)</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AssetClassification"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#assetClassEquity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Equity</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AssetClassification"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#assetClassFixedIncome">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Fixed income</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AssetClassification"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#assetClassCommodities">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Commodities</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AssetClassification"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#assetClassPreciousMetals">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Precious metals</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AssetClassification"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#assetClassDerivatives">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Derivatives</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AssetClassification"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#assetClassMutualFund">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Mutual fund (MF)</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AssetClassification"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#assetClassHedgeFund">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Hedge fund (HF)</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AssetClassification"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#assetClassPrivateEquity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Private equity</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AssetClassification"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#assetClassAlternatives">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Alternatives</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AssetClassification"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#assetClassInsuranceLinked">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Insurance-linked</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AssetClassification"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#instrumentTypeMoneyMarketFund">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Money market fund</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#InstrumentType"/>
+    <wm:instrumentTypeCategory rdf:resource="https://example.org/ontology/wealth-management#assetClassCashEquivalent"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#instrumentTypeCertificateOfDeposit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Certificate of deposit</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#InstrumentType"/>
+    <wm:instrumentTypeCategory rdf:resource="https://example.org/ontology/wealth-management#assetClassCashEquivalent"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#instrumentTypeCommercialPaper">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Commercial paper</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#InstrumentType"/>
+    <wm:instrumentTypeCategory rdf:resource="https://example.org/ontology/wealth-management#assetClassCashEquivalent"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#instrumentTypeFixedDeposit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Fixed deposit</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#InstrumentType"/>
+    <wm:instrumentTypeCategory rdf:resource="https://example.org/ontology/wealth-management#assetClassCashEquivalent"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#instrumentTypeTreasuryBill">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Treasury bill</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#InstrumentType"/>
+    <wm:instrumentTypeCategory rdf:resource="https://example.org/ontology/wealth-management#assetClassCashEquivalent"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#instrumentTypeFxForward">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>FX forward</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#InstrumentType"/>
+    <wm:instrumentTypeCategory rdf:resource="https://example.org/ontology/wealth-management#assetClassForeignExchange"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#instrumentTypeCommonEquity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Common equity</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#InstrumentType"/>
+    <wm:instrumentTypeCategory rdf:resource="https://example.org/ontology/wealth-management#assetClassEquity"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#instrumentTypePreferredEquity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Preferred equity</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#InstrumentType"/>
+    <wm:instrumentTypeCategory rdf:resource="https://example.org/ontology/wealth-management#assetClassEquity"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#instrumentTypeABS">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Asset-backed security (ABS)</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#InstrumentType"/>
+    <wm:instrumentTypeCategory rdf:resource="https://example.org/ontology/wealth-management#assetClassFixedIncome"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#instrumentTypeMBS">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Mortgage-backed security (MBS)</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#InstrumentType"/>
+    <wm:instrumentTypeCategory rdf:resource="https://example.org/ontology/wealth-management#assetClassFixedIncome"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#instrumentTypeCorporateDebt">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Corporate debt</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#InstrumentType"/>
+    <wm:instrumentTypeCategory rdf:resource="https://example.org/ontology/wealth-management#assetClassFixedIncome"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#instrumentTypeGovernmentDebt">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Government debt</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#InstrumentType"/>
+    <wm:instrumentTypeCategory rdf:resource="https://example.org/ontology/wealth-management#assetClassFixedIncome"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#instrumentTypeEmergingMarketDebt">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Emerging market debt</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#InstrumentType"/>
+    <wm:instrumentTypeCategory rdf:resource="https://example.org/ontology/wealth-management#assetClassFixedIncome"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#instrumentTypeOption">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Option</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#InstrumentType"/>
+    <wm:instrumentTypeCategory rdf:resource="https://example.org/ontology/wealth-management#assetClassDerivatives"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#instrumentTypeFuture">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Future</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#InstrumentType"/>
+    <wm:instrumentTypeCategory rdf:resource="https://example.org/ontology/wealth-management#assetClassDerivatives"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#instrumentTypeSwap">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Swap</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#InstrumentType"/>
+    <wm:instrumentTypeCategory rdf:resource="https://example.org/ontology/wealth-management#assetClassDerivatives"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#instrumentTypeEquityFund">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Equity fund</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#InstrumentType"/>
+    <wm:instrumentTypeCategory rdf:resource="https://example.org/ontology/wealth-management#assetClassMutualFund"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#instrumentTypeFixedIncomeFund">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Fixed income fund</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#InstrumentType"/>
+    <wm:instrumentTypeCategory rdf:resource="https://example.org/ontology/wealth-management#assetClassMutualFund"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#instrumentTypeHybridFund">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Hybrid fund</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#InstrumentType"/>
+    <wm:instrumentTypeCategory rdf:resource="https://example.org/ontology/wealth-management#assetClassMutualFund"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#instrumentTypeULIP">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Unit-linked insurance plan (ULIP)</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#InstrumentType"/>
+    <wm:instrumentTypeCategory rdf:resource="https://example.org/ontology/wealth-management#assetClassInsuranceLinked"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#instrumentTypeAnnuity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Annuity</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#InstrumentType"/>
+    <wm:instrumentTypeCategory rdf:resource="https://example.org/ontology/wealth-management#assetClassInsuranceLinked"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityFamilyTrade">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Trade</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityFamily"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityFamilyMutualFund">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Mutual fund activity</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityFamily"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityFamilyHedgeFund">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Hedge fund activity</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityFamily"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityFamilyPrivateEquity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Private equity activity</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityFamily"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityFamilyCashMovement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Cash movement</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityFamily"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityFamilyCorporateAction">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Corporate action</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityFamily"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityTypeBuy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Buy</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:activityTypeFamily rdf:resource="https://example.org/ontology/wealth-management#activityFamilyTrade"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityTypeSell">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Sell</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:activityTypeFamily rdf:resource="https://example.org/ontology/wealth-management#activityFamilyTrade"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityTypeMfSubscription">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Mutual fund subscription</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:activityTypeFamily rdf:resource="https://example.org/ontology/wealth-management#activityFamilyMutualFund"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityTypeMfRedemption">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Mutual fund redemption</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:activityTypeFamily rdf:resource="https://example.org/ontology/wealth-management#activityFamilyMutualFund"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityTypeHfContribution">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Hedge fund contribution</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:activityTypeFamily rdf:resource="https://example.org/ontology/wealth-management#activityFamilyHedgeFund"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityTypeHfRedemption">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Hedge fund redemption</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:activityTypeFamily rdf:resource="https://example.org/ontology/wealth-management#activityFamilyHedgeFund"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityTypePrivateCapitalCall">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Private equity capital call</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:activityTypeFamily rdf:resource="https://example.org/ontology/wealth-management#activityFamilyPrivateEquity"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityTypePrivateWithdrawal">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Private equity withdrawal</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:activityTypeFamily rdf:resource="https://example.org/ontology/wealth-management#activityFamilyPrivateEquity"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityTypeTransferIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Transfer in</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:activityTypeFamily rdf:resource="https://example.org/ontology/wealth-management#activityFamilyCashMovement"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityTypeTransferOut">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Transfer out</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:activityTypeFamily rdf:resource="https://example.org/ontology/wealth-management#activityFamilyCashMovement"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityTypeCashDividend">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Cash dividend</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:activityTypeFamily rdf:resource="https://example.org/ontology/wealth-management#activityFamilyCorporateAction"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityTypeSplit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Split</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:activityTypeFamily rdf:resource="https://example.org/ontology/wealth-management#activityFamilyCorporateAction"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityTypeReverseSplit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Reverse split</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:activityTypeFamily rdf:resource="https://example.org/ontology/wealth-management#activityFamilyCorporateAction"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityTypeMerger">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Merger</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:activityTypeFamily rdf:resource="https://example.org/ontology/wealth-management#activityFamilyCorporateAction"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityTypeBonusIssue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Bonus issue</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:activityTypeFamily rdf:resource="https://example.org/ontology/wealth-management#activityFamilyCorporateAction"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityTypeSymbolChange">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Symbol change</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:activityTypeFamily rdf:resource="https://example.org/ontology/wealth-management#activityFamilyCorporateAction"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityTypeNameChange">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Name change</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:activityTypeFamily rdf:resource="https://example.org/ontology/wealth-management#activityFamilyCorporateAction"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityTypeAcquisition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Acquisition</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:activityTypeFamily rdf:resource="https://example.org/ontology/wealth-management#activityFamilyCorporateAction"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityTypeSpinOff">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Spin-off</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:activityTypeFamily rdf:resource="https://example.org/ontology/wealth-management#activityFamilyCorporateAction"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityTypeLiquidation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Liquidation</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:activityTypeFamily rdf:resource="https://example.org/ontology/wealth-management#activityFamilyCorporateAction"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityTypeDelisting">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Delisting</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:activityTypeFamily rdf:resource="https://example.org/ontology/wealth-management#activityFamilyCorporateAction"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityTypeInterestPayment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Interest payment</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:activityTypeFamily rdf:resource="https://example.org/ontology/wealth-management#activityFamilyCorporateAction"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityTypeBondMaturity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Bond maturity</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:activityTypeFamily rdf:resource="https://example.org/ontology/wealth-management#activityFamilyCorporateAction"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityTypeTender">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Tender</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:activityTypeFamily rdf:resource="https://example.org/ontology/wealth-management#activityFamilyCorporateAction"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityTypeRights">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Rights</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:activityTypeFamily rdf:resource="https://example.org/ontology/wealth-management#activityFamilyCorporateAction"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityTypeWarrant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Warrant</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:activityTypeFamily rdf:resource="https://example.org/ontology/wealth-management#activityFamilyCorporateAction"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#activityTypeConvertibleConversion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Convertible conversion</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ActivityType"/>
+    <wm:activityTypeFamily rdf:resource="https://example.org/ontology/wealth-management#activityFamilyCorporateAction"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#interactionTypeMeeting">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Meeting</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#InteractionType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#interactionTypeCall">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Call</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#InteractionType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#interactionTypeEmail">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Email</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#InteractionType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#interactionTypeServiceRequest">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Service request</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#InteractionType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#interactionTypeComplaint">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Complaint</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#InteractionType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#documentTypeKYC">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>KYC document</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#DocumentType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#documentTypeContract">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Contract</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#DocumentType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#documentTypeStatement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Statement</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#DocumentType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#documentTypeReport">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Report</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#DocumentType"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#lotMethodFifo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>FIFO</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#LotAccountingMethod"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#lotMethodAveragePrice">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Average price</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#LotAccountingMethod"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#chargeCategoryAdvisory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Advisory fee</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ChargeCategory"/>
+    <rdfs:comment>Charge for ongoing advice or management under the relevant service agreement.</rdfs:comment>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#chargeCategoryBrokerage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Brokerage fee</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ChargeCategory"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#chargeCategoryPerformance">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Performance fee</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ChargeCategory"/>
+    <rdfs:comment>Charge linked to investment performance under a fee agreement specifying any hurdle and applicable high-water mark.</rdfs:comment>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#chargeCategoryCommission">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Commission</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#ChargeCategory"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#chargingBasisAssetBased">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Asset-based</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AdvisoryChargingBasis"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#chargingBasisFlat">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Flat fee</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AdvisoryChargingBasis"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#chargingBasisHourlyProject">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Hourly or project-based</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AdvisoryChargingBasis"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#chargingBasisSubscriptionRetainer">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Subscription or retainer</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AdvisoryChargingBasis"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#analyticsMeasureTwr">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Time-weighted return (TWR)</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AnalyticsMeasure"/>
+    <rdfs:comment>Period return obtained by linking subperiod returns, with external client cash flows accounted for under the chosen valuation convention.</rdfs:comment>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#analyticsMeasureIrr">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Internal rate of return (IRR)</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AnalyticsMeasure"/>
+    <rdfs:comment>Money-weighted return based on the dates and amounts of cash flows and the terminal value. The applicable timing and annualization rules belong to the metric contract.</rdfs:comment>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#analyticsMeasureVolatility">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Volatility</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AnalyticsMeasure"/>
+    <rdfs:comment>Dispersion of returns over a defined observation period. A portfolio calculation must specify its return series or dependence assumptions.</rdfs:comment>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#analyticsMeasureMeanReturn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Mean return</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AnalyticsMeasure"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#analyticsMeasureVariance">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Variance</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AnalyticsMeasure"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#analyticsMeasureStandardDeviation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Standard deviation</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AnalyticsMeasure"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#analyticsMeasureBeta">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Beta</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AnalyticsMeasure"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#analyticsMeasureDownsideDeviation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Downside deviation</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AnalyticsMeasure"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#analyticsMeasureVar">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Value at risk (VaR)</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AnalyticsMeasure"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#analyticsMeasureDrawdown">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Drawdown</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AnalyticsMeasure"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#analyticsMeasureMaximumDrawdown">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Maximum drawdown</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AnalyticsMeasure"/>
+    <rdfs:comment>Largest observed peak-to-trough decline within a specified period, using a consistent valuation series.</rdfs:comment>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#analyticsMeasureSharpeRatio">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Sharpe ratio</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AnalyticsMeasure"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ontology/wealth-management#analyticsMeasureSortinoRatio">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:label>Sortino ratio</rdfs:label>
+    <rdf:type rdf:resource="https://example.org/ontology/wealth-management#AnalyticsMeasure"/>
+  </owl:NamedIndividual>
+</rdf:RDF>
