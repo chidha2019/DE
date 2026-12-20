@@ -1,0 +1,220 @@
+{
+  "scope": "New isolated Linux CPU run using Workbench 6.0.0, loopback HTTP and fresh seeded synthetic demo. No Windows, Databricks, Hub or Iceberg service tested by this run.",
+  "model": "qwen2.5:0.5b",
+  "ollama": "0.40.25",
+  "manifest_sha256": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+  "workbench_zip_sha256": "cfa2d90b9c8ace883b6fc59225634e0131a17c957d1c35963c06c67fb1b04232",
+  "helper_sha256": "d1148ab00be558d4b29e1c875d6a592c4c18d36636f43918ec769acf7d132695",
+  "requests_200": 21,
+  "tools_per_case": [
+    "inspect_domain",
+    "check_agent",
+    "select_follow_up"
+  ],
+  "median_review_ms": 1650,
+  "agent_status_counts": {
+    "pass": 33,
+    "warn": 10,
+    "info": 29,
+    "block": 12
+  },
+  "interpretation": "Verified execution includes warnings and policy blocks. Missing counts refer to evidence domains. No production permission or claims decisions. The model chooses three review actions per case. The twelve underwriting checks are deterministic.",
+  "run": {
+    "mode": "demo",
+    "started": "2026-12-20T23:16:22.503412+00:00",
+    "passed": true,
+    "production_authorized": false,
+    "stage": "verified",
+    "rows": {
+      "primary_casualty": {
+        "checks": {
+          "submission": "pass",
+          "clearance": "pass",
+          "appetite": "warn",
+          "risk": "info",
+          "loss": "block",
+          "ontology": "block",
+          "exposure": "pass",
+          "pricing": "info",
+          "portfolio": "pass",
+          "simulation": "info",
+          "authority": "info",
+          "decision": "block"
+        },
+        "ollama": true,
+        "stage": "verified",
+        "missing": 1,
+        "ms": 4499
+      },
+      "property": {
+        "checks": {
+          "submission": "pass",
+          "clearance": "pass",
+          "appetite": "warn",
+          "risk": "warn",
+          "loss": "warn",
+          "ontology": "pass",
+          "exposure": "pass",
+          "pricing": "info",
+          "portfolio": "pass",
+          "simulation": "info",
+          "authority": "info",
+          "decision": "warn"
+        },
+        "ollama": true,
+        "stage": "verified",
+        "missing": 1,
+        "ms": 1597
+      },
+      "excess_casualty": {
+        "checks": {
+          "submission": "pass",
+          "clearance": "pass",
+          "appetite": "info",
+          "risk": "info",
+          "loss": "pass",
+          "ontology": "block",
+          "exposure": "warn",
+          "pricing": "info",
+          "portfolio": "pass",
+          "simulation": "info",
+          "authority": "info",
+          "decision": "block"
+        },
+        "ollama": true,
+        "stage": "verified",
+        "missing": 1,
+        "ms": 1803
+      },
+      "binding_authority": {
+        "checks": {
+          "submission": "block",
+          "clearance": "pass",
+          "appetite": "info",
+          "risk": "info",
+          "loss": "pass",
+          "ontology": "block",
+          "exposure": "pass",
+          "pricing": "info",
+          "portfolio": "pass",
+          "simulation": "info",
+          "authority": "info",
+          "decision": "block"
+        },
+        "ollama": true,
+        "stage": "verified",
+        "missing": 1,
+        "ms": 1921
+      },
+      "entertainment": {
+        "checks": {
+          "submission": "block",
+          "clearance": "pass",
+          "appetite": "warn",
+          "risk": "warn",
+          "loss": "pass",
+          "ontology": "pass",
+          "exposure": "pass",
+          "pricing": "info",
+          "portfolio": "pass",
+          "simulation": "info",
+          "authority": "info",
+          "decision": "block"
+        },
+        "ollama": true,
+        "stage": "verified",
+        "missing": 1,
+        "ms": 1650
+      },
+      "professional_lines": {
+        "checks": {
+          "submission": "pass",
+          "clearance": "pass",
+          "appetite": "info",
+          "risk": "info",
+          "loss": "pass",
+          "ontology": "block",
+          "exposure": "pass",
+          "pricing": "info",
+          "portfolio": "pass",
+          "simulation": "info",
+          "authority": "info",
+          "decision": "block"
+        },
+        "ollama": true,
+        "stage": "verified",
+        "missing": 1,
+        "ms": 1601
+      },
+      "marine_energy_transportation": {
+        "checks": {
+          "submission": "pass",
+          "clearance": "pass",
+          "appetite": "warn",
+          "risk": "info",
+          "loss": "pass",
+          "ontology": "pass",
+          "exposure": "pass",
+          "pricing": "info",
+          "portfolio": "pass",
+          "simulation": "info",
+          "authority": "info",
+          "decision": "warn"
+        },
+        "ollama": true,
+        "stage": "verified",
+        "missing": 1,
+        "ms": 1065
+      }
+    },
+    "finished": "2026-12-20T23:16:37.167591+00:00",
+    "verified_cells": 84,
+    "verified_reviews": 7
+  },
+  "ollama_log_extract_local_time": [
+    "[GIN] 2026/12/20 - 18:16:25 | 200 |    2.77s |       127.0.0.1 | POST     \"/api/generate\"",
+    "[GIN] 2026/12/20 - 18:16:26 | 200 | 642.82ms |       127.0.0.1 | POST     \"/api/generate\"",
+    "[GIN] 2026/12/20 - 18:16:27 | 200 |    1.01s |       127.0.0.1 | POST     \"/api/generate\"",
+    "[GIN] 2026/12/20 - 18:16:27 | 200 | 393.14ms |       127.0.0.1 | POST     \"/api/generate\"",
+    "[GIN] 2026/12/20 - 18:16:28 | 200 | 475.71ms |       127.0.0.1 | POST     \"/api/generate\"",
+    "[GIN] 2026/12/20 - 18:16:28 | 200 | 698.85ms |       127.0.0.1 | POST     \"/api/generate\"",
+    "[GIN] 2026/12/20 - 18:16:29 | 200 | 334.86ms |       127.0.0.1 | POST     \"/api/generate\"",
+    "[GIN] 2026/12/20 - 18:16:29 | 200 | 461.81ms |       127.0.0.1 | POST     \"/api/generate\"",
+    "[GIN] 2026/12/20 - 18:16:30 | 200 | 983.04ms |       127.0.0.1 | POST     \"/api/generate\"",
+    "[GIN] 2026/12/20 - 18:16:31 | 200 | 400.96ms |       127.0.0.1 | POST     \"/api/generate\"",
+    "[GIN] 2026/12/20 - 18:16:31 | 200 | 475.16ms |       127.0.0.1 | POST     \"/api/generate\"",
+    "[GIN] 2026/12/20 - 18:16:32 | 200 |    1.02s |       127.0.0.1 | POST     \"/api/generate\"",
+    "[GIN] 2026/12/20 - 18:16:33 | 200 | 435.02ms |       127.0.0.1 | POST     \"/api/generate\"",
+    "[GIN] 2026/12/20 - 18:16:33 | 200 | 531.88ms |       127.0.0.1 | POST     \"/api/generate\"",
+    "[GIN] 2026/12/20 - 18:16:34 | 200 |  662.3ms |       127.0.0.1 | POST     \"/api/generate\"",
+    "[GIN] 2026/12/20 - 18:16:34 | 200 | 303.78ms |       127.0.0.1 | POST     \"/api/generate\"",
+    "[GIN] 2026/12/20 - 18:16:35 | 200 | 402.76ms |       127.0.0.1 | POST     \"/api/generate\"",
+    "[GIN] 2026/12/20 - 18:16:36 | 200 | 868.59ms |       127.0.0.1 | POST     \"/api/generate\"",
+    "[GIN] 2026/12/20 - 18:16:36 | 200 |  346.7ms |       127.0.0.1 | POST     \"/api/generate\"",
+    "[GIN] 2026/12/20 - 18:16:36 | 200 | 318.84ms |       127.0.0.1 | POST     \"/api/generate\"",
+    "[GIN] 2026/12/20 - 18:16:37 | 200 |    375ms |       127.0.0.1 | POST     \"/api/generate\""
+  ],
+  "missing_domain_recheck_on_copy_of_run_database": {
+    "primary_casualty": [
+      "catastrophe"
+    ],
+    "property": [
+      "catastrophe"
+    ],
+    "excess_casualty": [
+      "catastrophe"
+    ],
+    "entertainment": [
+      "catastrophe"
+    ],
+    "professional_lines": [
+      "catastrophe"
+    ],
+    "marine_energy_transportation": [
+      "catastrophe"
+    ],
+    "binding_authority": [
+      "catastrophe"
+    ]
+  }
+}
